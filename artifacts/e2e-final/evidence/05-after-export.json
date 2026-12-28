@@ -1,0 +1,1632 @@
+{
+  "project": {
+    "id": "prj_ffdc36d8dd8242f2bee5",
+    "name": "UI验收-星河供应链",
+    "createdAt": "2026-12-23T05:31:53+00:00",
+    "revision": 6,
+    "keywords": [
+      "星海计划",
+      "晨星科技"
+    ],
+    "records": [
+      {
+        "recordId": "rec_1a663c75bde048f8a47d",
+        "name": "供应商结算清单_虚构.xlsx",
+        "relativePath": "供应商结算清单_虚构.xlsx",
+        "format": "xlsx",
+        "size": 6645,
+        "sha256": "4f88a9d8fe84cd4dbb36c9f34786f713c887de5dbaddcb4ec4e0307d82c94fc7",
+        "unitCount": 37,
+        "hitCount": 18,
+        "acceptedCount": 17,
+        "rejectedCount": 1,
+        "manualCount": 1,
+        "warnings": [
+          "工作簿含隐藏工作表（隐藏核对表）：隐藏表文本同样参与识别并在导出时处理。"
+        ],
+        "coverage": {
+          "textExtraction": true,
+          "imageOcr": false,
+          "sheets": [
+            "xl/worksheets/sheet1.xml",
+            "xl/worksheets/sheet2.xml"
+          ],
+          "hiddenSheets": [
+            "隐藏核对表"
+          ]
+        },
+        "adapter": "xlsx-ooxml"
+      },
+      {
+        "recordId": "rec_a5086ffdccde4a5398b8",
+        "name": "员工入职与薪酬核对表_虚构.docx",
+        "relativePath": "员工入职与薪酬核对表_虚构.docx",
+        "format": "docx",
+        "size": 38827,
+        "sha256": "116706fa8eb4fcbd21c7e5edbdbef97864a1f3c131528cc3546e4c6663bbb4ca",
+        "unitCount": 29,
+        "hitCount": 18,
+        "acceptedCount": 18,
+        "rejectedCount": 0,
+        "manualCount": 0,
+        "warnings": [],
+        "coverage": {
+          "textExtraction": true,
+          "imageOcr": false,
+          "stories": [
+            "word/document.xml",
+            "word/footer1.xml",
+            "word/header1.xml"
+          ],
+          "partCount": 19
+        },
+        "adapter": "docx-ooxml"
+      }
+    ],
+    "entities": [
+      {
+        "entityId": "ent_0001",
+        "label": "custom_keyword",
+        "displayLabel": "自定义关键词",
+        "original": "星海计划",
+        "alias": "〈项目A〉",
+        "fixed": true,
+        "createdAt": "2026-12-23T05:31:55+00:00",
+        "sourceRuleIds": [
+          "kw_3a4fa92c88"
+        ],
+        "hitCount": 4,
+        "acceptedCount": 4
+      },
+      {
+        "entityId": "ent_0002",
+        "label": "custom_keyword",
+        "displayLabel": "自定义关键词",
+        "original": "晨星科技",
+        "alias": "〈自定义关键词2〉",
+        "fixed": false,
+        "createdAt": "2026-12-23T05:31:55+00:00",
+        "sourceRuleIds": [
+          "kw_837fa1b982"
+        ],
+        "hitCount": 4,
+        "acceptedCount": 4
+      },
+      {
+        "entityId": "ent_0003",
+        "label": "phone",
+        "displayLabel": "手机号",
+        "original": "13800138000",
+        "alias": "〈手机号1〉",
+        "fixed": false,
+        "createdAt": "2026-12-23T05:31:55+00:00",
+        "sourceRuleIds": [
+          "builtin:cn_mobile"
+        ],
+        "hitCount": 7,
+        "acceptedCount": 6
+      },
+      {
+        "entityId": "ent_0004",
+        "label": "email",
+        "displayLabel": "邮箱",
+        "original": "lin.xiaolan@example.test",
+        "alias": "〈邮箱1〉",
+        "fixed": false,
+        "createdAt": "2026-12-23T05:31:55+00:00",
+        "sourceRuleIds": [
+          "builtin:email"
+        ],
+        "hitCount": 5,
+        "acceptedCount": 5
+      },
+      {
+        "entityId": "ent_0005",
+        "label": "bank_card",
+        "displayLabel": "银行卡号",
+        "original": "6222 0212 3456 7894",
+        "alias": "〈银行卡号1〉",
+        "fixed": false,
+        "createdAt": "2026-12-23T05:31:55+00:00",
+        "sourceRuleIds": [
+          "builtin:bank_card"
+        ],
+        "hitCount": 3,
+        "acceptedCount": 3
+      },
+      {
+        "entityId": "ent_0006",
+        "label": "phone",
+        "displayLabel": "手机号",
+        "original": "13900139000",
+        "alias": "〈手机号2〉",
+        "fixed": false,
+        "createdAt": "2026-12-23T05:31:55+00:00",
+        "sourceRuleIds": [
+          "builtin:cn_mobile"
+        ],
+        "hitCount": 4,
+        "acceptedCount": 4
+      },
+      {
+        "entityId": "ent_0007",
+        "label": "email",
+        "displayLabel": "邮箱",
+        "original": "zhou.mingyuan@example.test",
+        "alias": "〈邮箱2〉",
+        "fixed": false,
+        "createdAt": "2026-12-23T05:31:55+00:00",
+        "sourceRuleIds": [
+          "builtin:email"
+        ],
+        "hitCount": 3,
+        "acceptedCount": 3
+      },
+      {
+        "entityId": "ent_0008",
+        "label": "bank_card",
+        "displayLabel": "银行卡号",
+        "original": "4111 1111 1111 1111",
+        "alias": "〈银行卡号2〉",
+        "fixed": false,
+        "createdAt": "2026-12-23T05:31:55+00:00",
+        "sourceRuleIds": [
+          "builtin:bank_card"
+        ],
+        "hitCount": 2,
+        "acceptedCount": 2
+      },
+      {
+        "entityId": "ent_0009",
+        "label": "id_card",
+        "displayLabel": "身份证号",
+        "original": "11010519491231002X",
+        "alias": "〈身份证号1〉",
+        "fixed": false,
+        "createdAt": "2026-12-23T05:31:55+00:00",
+        "sourceRuleIds": [
+          "builtin:cn_id_card"
+        ],
+        "hitCount": 3,
+        "acceptedCount": 3
+      },
+      {
+        "entityId": "ent_0010",
+        "label": "manual",
+        "displayLabel": "手动标注",
+        "original": "林晓岚",
+        "alias": "〈联系人A〉",
+        "fixed": true,
+        "createdAt": "2026-12-23T05:31:58+00:00",
+        "sourceRuleIds": [
+          "manual"
+        ],
+        "hitCount": 1,
+        "acceptedCount": 1
+      }
+    ],
+    "stats": {
+      "files": 2,
+      "hits": 36,
+      "accepted": 35,
+      "rejected": 1,
+      "manual": 1
+    },
+    "exports": [
+      {
+        "exportId": "exp_cc5571dffd674c8cbca5",
+        "createdAt": "2026-12-23T05:32:00+00:00",
+        "revision": 6,
+        "directory": "D:\\test\\craft_anything\\app\\artifacts\\ui-e2e-final-data7\\runtime\\prj_ffdc36d8dd8242f2bee5\\exports\\exp_cc5571dffd674c8cbca5",
+        "redactedDirectory": "D:\\test\\craft_anything\\app\\artifacts\\ui-e2e-final-data7\\runtime\\prj_ffdc36d8dd8242f2bee5\\exports\\exp_cc5571dffd674c8cbca5\\redacted",
+        "mappingPath": "D:\\test\\craft_anything\\app\\artifacts\\ui-e2e-final-data7\\runtime\\prj_ffdc36d8dd8242f2bee5\\exports\\exp_cc5571dffd674c8cbca5\\_private\\alias-map.json",
+        "manifestPath": "D:\\test\\craft_anything\\app\\artifacts\\ui-e2e-final-data7\\runtime\\prj_ffdc36d8dd8242f2bee5\\exports\\exp_cc5571dffd674c8cbca5\\_private\\manifest.json",
+        "entityCount": 10,
+        "files": [
+          {
+            "recordId": "rec_1a663c75bde048f8a47d",
+            "name": "供应商结算清单_虚构.xlsx",
+            "relativePath": "供应商结算清单_虚构.xlsx",
+            "format": "xlsx",
+            "size": 6125,
+            "sha256": "3e32da2843c646cb4af8370f033baf43bbbbd0786b516e8850cc3c682e0f2f3a",
+            "warnings": [
+              "工作簿含隐藏工作表（隐藏核对表）：隐藏表文本同样参与识别并在导出时处理。"
+            ]
+          },
+          {
+            "recordId": "rec_a5086ffdccde4a5398b8",
+            "name": "员工入职与薪酬核对表_虚构.docx",
+            "relativePath": "员工入职与薪酬核对表_虚构.docx",
+            "format": "docx",
+            "size": 20980,
+            "sha256": "d33558f13c98050462d9fbc1b14d7654b10c7c3e72b97490d8027129323f6e89",
+            "warnings": []
+          }
+        ],
+        "warnings": [
+          "供应商结算清单_虚构.xlsx：人工保留了 1 处命中未脱敏，副本中仍含对应原文。",
+          "供应商结算清单_虚构.xlsx：工作簿含隐藏工作表（隐藏核对表）：隐藏表文本同样参与识别并在导出时处理。"
+        ]
+      }
+    ],
+    "lastExportId": "exp_cc5571dffd674c8cbca5"
+  },
+  "details": {
+    "xlsx": {
+      "record": {
+        "recordId": "rec_1a663c75bde048f8a47d",
+        "name": "供应商结算清单_虚构.xlsx",
+        "relativePath": "供应商结算清单_虚构.xlsx",
+        "format": "xlsx",
+        "size": 6645,
+        "sha256": "4f88a9d8fe84cd4dbb36c9f34786f713c887de5dbaddcb4ec4e0307d82c94fc7",
+        "warnings": [
+          "工作簿含隐藏工作表（隐藏核对表）：隐藏表文本同样参与识别并在导出时处理。"
+        ],
+        "coverage": {
+          "textExtraction": true,
+          "imageOcr": false,
+          "sheets": [
+            "xl/worksheets/sheet1.xml",
+            "xl/worksheets/sheet2.xml"
+          ],
+          "hiddenSheets": [
+            "隐藏核对表"
+          ]
+        },
+        "adapter": "xlsx-ooxml",
+        "hitCount": 18,
+        "acceptedCount": 17
+      },
+      "units": [
+        {
+          "id": "u000001",
+          "kind": "xlsx_cell",
+          "label": "供应商结算清单!A1",
+          "text": "供应商结算清单（虚构演示样本）"
+        },
+        {
+          "id": "u000002",
+          "kind": "xlsx_cell",
+          "label": "供应商结算清单!A2",
+          "text": "项目：星海计划（虚构）｜姓名、号码、邮箱与账户均为合成测试数据"
+        },
+        {
+          "id": "u000003",
+          "kind": "xlsx_cell",
+          "label": "供应商结算清单!A4",
+          "text": "序号"
+        },
+        {
+          "id": "u000004",
+          "kind": "xlsx_cell",
+          "label": "供应商结算清单!B4",
+          "text": "收款主体"
+        },
+        {
+          "id": "u000005",
+          "kind": "xlsx_cell",
+          "label": "供应商结算清单!C4",
+          "text": "联系人"
+        },
+        {
+          "id": "u000006",
+          "kind": "xlsx_cell",
+          "label": "供应商结算清单!D4",
+          "text": "手机号"
+        },
+        {
+          "id": "u000007",
+          "kind": "xlsx_cell",
+          "label": "供应商结算清单!E4",
+          "text": "邮箱"
+        },
+        {
+          "id": "u000008",
+          "kind": "xlsx_cell",
+          "label": "供应商结算清单!F4",
+          "text": "结算账号"
+        },
+        {
+          "id": "u000009",
+          "kind": "xlsx_cell",
+          "label": "供应商结算清单!G4",
+          "text": "备注"
+        },
+        {
+          "id": "u000010",
+          "kind": "xlsx_cell",
+          "label": "供应商结算清单!A5",
+          "text": "1"
+        },
+        {
+          "id": "u000011",
+          "kind": "xlsx_cell",
+          "label": "供应商结算清单!B5",
+          "text": "晨星科技"
+        },
+        {
+          "id": "u000012",
+          "kind": "xlsx_cell",
+          "label": "供应商结算清单!C5",
+          "text": "林晓岚"
+        },
+        {
+          "id": "u000013",
+          "kind": "xlsx_cell",
+          "label": "供应商结算清单!D5",
+          "text": "13800138000"
+        },
+        {
+          "id": "u000014",
+          "kind": "xlsx_cell",
+          "label": "供应商结算清单!E5",
+          "text": "lin.xiaolan@example.test"
+        },
+        {
+          "id": "u000015",
+          "kind": "xlsx_cell",
+          "label": "供应商结算清单!F5",
+          "text": "6222 0212 3456 7894"
+        },
+        {
+          "id": "u000016",
+          "kind": "xlsx_cell",
+          "label": "供应商结算清单!G5",
+          "text": "星海计划首期"
+        },
+        {
+          "id": "u000017",
+          "kind": "xlsx_cell",
+          "label": "供应商结算清单!A6",
+          "text": "2"
+        },
+        {
+          "id": "u000018",
+          "kind": "xlsx_cell",
+          "label": "供应商结算清单!B6",
+          "text": "蓝湾设计工作室"
+        },
+        {
+          "id": "u000019",
+          "kind": "xlsx_cell",
+          "label": "供应商结算清单!C6",
+          "text": "周明远"
+        },
+        {
+          "id": "u000020",
+          "kind": "xlsx_cell",
+          "label": "供应商结算清单!D6",
+          "text": "13900139000"
+        },
+        {
+          "id": "u000021",
+          "kind": "xlsx_cell",
+          "label": "供应商结算清单!E6",
+          "text": "zhou.mingyuan@example.test"
+        },
+        {
+          "id": "u000022",
+          "kind": "xlsx_cell",
+          "label": "供应商结算清单!F6",
+          "text": "4111 1111 1111 1111"
+        },
+        {
+          "id": "u000023",
+          "kind": "xlsx_cell",
+          "label": "供应商结算清单!G6",
+          "text": "含证件复核：11010519491231002X"
+        },
+        {
+          "id": "u000024",
+          "kind": "xlsx_cell",
+          "label": "供应商结算清单!A7",
+          "text": "3"
+        },
+        {
+          "id": "u000025",
+          "kind": "xlsx_cell",
+          "label": "供应商结算清单!B7",
+          "text": "晨星科技"
+        },
+        {
+          "id": "u000026",
+          "kind": "xlsx_cell",
+          "label": "供应商结算清单!C7",
+          "text": "林晓岚"
+        },
+        {
+          "id": "u000027",
+          "kind": "xlsx_cell",
+          "label": "供应商结算清单!D7",
+          "text": "13800138000"
+        },
+        {
+          "id": "u000028",
+          "kind": "xlsx_cell",
+          "label": "供应商结算清单!E7",
+          "text": "lin.xiaolan@example.test"
+        },
+        {
+          "id": "u000029",
+          "kind": "xlsx_cell",
+          "label": "供应商结算清单!F7",
+          "text": "6222 0212 3456 7894"
+        },
+        {
+          "id": "u000030",
+          "kind": "xlsx_cell",
+          "label": "供应商结算清单!G7",
+          "text": "同一虚构实体的重复出现"
+        },
+        {
+          "id": "u000031",
+          "kind": "xlsx_cell",
+          "label": "隐藏核对表!A1（隐藏表）",
+          "text": "隐藏工作表 · 虚构联系方式"
+        },
+        {
+          "id": "u000032",
+          "kind": "xlsx_cell",
+          "label": "隐藏核对表!A3（隐藏表）",
+          "text": "手机号"
+        },
+        {
+          "id": "u000033",
+          "kind": "xlsx_cell",
+          "label": "隐藏核对表!B3（隐藏表）",
+          "text": "13800138000"
+        },
+        {
+          "id": "u000034",
+          "kind": "xlsx_cell",
+          "label": "隐藏核对表!A4（隐藏表）",
+          "text": "邮箱"
+        },
+        {
+          "id": "u000035",
+          "kind": "xlsx_cell",
+          "label": "隐藏核对表!B4（隐藏表）",
+          "text": "lin.xiaolan@example.test"
+        },
+        {
+          "id": "u000036",
+          "kind": "xlsx_cell",
+          "label": "隐藏核对表!A5（隐藏表）",
+          "text": "关键词"
+        },
+        {
+          "id": "u000037",
+          "kind": "xlsx_cell",
+          "label": "隐藏核对表!B5（隐藏表）",
+          "text": "晨星科技"
+        }
+      ],
+      "hits": [
+        {
+          "id": "hit_000001",
+          "recordId": "rec_1a663c75bde048f8a47d",
+          "unitId": "u000002",
+          "start": 3,
+          "end": 7,
+          "value": "星海计划",
+          "label": "custom_keyword",
+          "displayLabel": "自定义关键词",
+          "source": "custom_keyword",
+          "ruleId": "kw_3a4fa92c88",
+          "confidence": 1,
+          "entityId": "ent_0001",
+          "alias": "〈项目A〉",
+          "accepted": true,
+          "status": "accepted",
+          "manual": false
+        },
+        {
+          "id": "hit_000002",
+          "recordId": "rec_1a663c75bde048f8a47d",
+          "unitId": "u000011",
+          "start": 0,
+          "end": 4,
+          "value": "晨星科技",
+          "label": "custom_keyword",
+          "displayLabel": "自定义关键词",
+          "source": "custom_keyword",
+          "ruleId": "kw_837fa1b982",
+          "confidence": 1,
+          "entityId": "ent_0002",
+          "alias": "〈自定义关键词2〉",
+          "accepted": true,
+          "status": "accepted",
+          "manual": false
+        },
+        {
+          "id": "hit_000036",
+          "recordId": "rec_1a663c75bde048f8a47d",
+          "unitId": "u000012",
+          "start": 0,
+          "end": 3,
+          "value": "林晓岚",
+          "label": "manual",
+          "displayLabel": "手动标注",
+          "source": "manual",
+          "ruleId": "manual",
+          "confidence": 1,
+          "entityId": "ent_0010",
+          "alias": "〈联系人A〉",
+          "accepted": true,
+          "status": "accepted",
+          "manual": true
+        },
+        {
+          "id": "hit_000003",
+          "recordId": "rec_1a663c75bde048f8a47d",
+          "unitId": "u000013",
+          "start": 0,
+          "end": 11,
+          "value": "13800138000",
+          "label": "phone",
+          "displayLabel": "手机号",
+          "source": "builtin",
+          "ruleId": "builtin:cn_mobile",
+          "confidence": 0.96,
+          "entityId": "ent_0003",
+          "alias": "〈手机号1〉",
+          "accepted": false,
+          "status": "rejected",
+          "manual": false
+        },
+        {
+          "id": "hit_000004",
+          "recordId": "rec_1a663c75bde048f8a47d",
+          "unitId": "u000014",
+          "start": 0,
+          "end": 24,
+          "value": "lin.xiaolan@example.test",
+          "label": "email",
+          "displayLabel": "邮箱",
+          "source": "builtin",
+          "ruleId": "builtin:email",
+          "confidence": 0.98,
+          "entityId": "ent_0004",
+          "alias": "〈邮箱1〉",
+          "accepted": true,
+          "status": "accepted",
+          "manual": false
+        },
+        {
+          "id": "hit_000005",
+          "recordId": "rec_1a663c75bde048f8a47d",
+          "unitId": "u000015",
+          "start": 0,
+          "end": 19,
+          "value": "6222 0212 3456 7894",
+          "label": "bank_card",
+          "displayLabel": "银行卡号",
+          "source": "builtin",
+          "ruleId": "builtin:bank_card",
+          "confidence": 0.95,
+          "entityId": "ent_0005",
+          "alias": "〈银行卡号1〉",
+          "accepted": true,
+          "status": "accepted",
+          "manual": false
+        },
+        {
+          "id": "hit_000006",
+          "recordId": "rec_1a663c75bde048f8a47d",
+          "unitId": "u000016",
+          "start": 0,
+          "end": 4,
+          "value": "星海计划",
+          "label": "custom_keyword",
+          "displayLabel": "自定义关键词",
+          "source": "custom_keyword",
+          "ruleId": "kw_3a4fa92c88",
+          "confidence": 1,
+          "entityId": "ent_0001",
+          "alias": "〈项目A〉",
+          "accepted": true,
+          "status": "accepted",
+          "manual": false
+        },
+        {
+          "id": "hit_000007",
+          "recordId": "rec_1a663c75bde048f8a47d",
+          "unitId": "u000020",
+          "start": 0,
+          "end": 11,
+          "value": "13900139000",
+          "label": "phone",
+          "displayLabel": "手机号",
+          "source": "builtin",
+          "ruleId": "builtin:cn_mobile",
+          "confidence": 0.96,
+          "entityId": "ent_0006",
+          "alias": "〈手机号2〉",
+          "accepted": true,
+          "status": "accepted",
+          "manual": false
+        },
+        {
+          "id": "hit_000008",
+          "recordId": "rec_1a663c75bde048f8a47d",
+          "unitId": "u000021",
+          "start": 0,
+          "end": 26,
+          "value": "zhou.mingyuan@example.test",
+          "label": "email",
+          "displayLabel": "邮箱",
+          "source": "builtin",
+          "ruleId": "builtin:email",
+          "confidence": 0.98,
+          "entityId": "ent_0007",
+          "alias": "〈邮箱2〉",
+          "accepted": true,
+          "status": "accepted",
+          "manual": false
+        },
+        {
+          "id": "hit_000009",
+          "recordId": "rec_1a663c75bde048f8a47d",
+          "unitId": "u000022",
+          "start": 0,
+          "end": 19,
+          "value": "4111 1111 1111 1111",
+          "label": "bank_card",
+          "displayLabel": "银行卡号",
+          "source": "builtin",
+          "ruleId": "builtin:bank_card",
+          "confidence": 0.95,
+          "entityId": "ent_0008",
+          "alias": "〈银行卡号2〉",
+          "accepted": true,
+          "status": "accepted",
+          "manual": false
+        },
+        {
+          "id": "hit_000010",
+          "recordId": "rec_1a663c75bde048f8a47d",
+          "unitId": "u000023",
+          "start": 6,
+          "end": 24,
+          "value": "11010519491231002X",
+          "label": "id_card",
+          "displayLabel": "身份证号",
+          "source": "builtin",
+          "ruleId": "builtin:cn_id_card",
+          "confidence": 0.99,
+          "entityId": "ent_0009",
+          "alias": "〈身份证号1〉",
+          "accepted": true,
+          "status": "accepted",
+          "manual": false
+        },
+        {
+          "id": "hit_000011",
+          "recordId": "rec_1a663c75bde048f8a47d",
+          "unitId": "u000025",
+          "start": 0,
+          "end": 4,
+          "value": "晨星科技",
+          "label": "custom_keyword",
+          "displayLabel": "自定义关键词",
+          "source": "custom_keyword",
+          "ruleId": "kw_837fa1b982",
+          "confidence": 1,
+          "entityId": "ent_0002",
+          "alias": "〈自定义关键词2〉",
+          "accepted": true,
+          "status": "accepted",
+          "manual": false
+        },
+        {
+          "id": "hit_000012",
+          "recordId": "rec_1a663c75bde048f8a47d",
+          "unitId": "u000027",
+          "start": 0,
+          "end": 11,
+          "value": "13800138000",
+          "label": "phone",
+          "displayLabel": "手机号",
+          "source": "builtin",
+          "ruleId": "builtin:cn_mobile",
+          "confidence": 0.96,
+          "entityId": "ent_0003",
+          "alias": "〈手机号1〉",
+          "accepted": true,
+          "status": "accepted",
+          "manual": false
+        },
+        {
+          "id": "hit_000013",
+          "recordId": "rec_1a663c75bde048f8a47d",
+          "unitId": "u000028",
+          "start": 0,
+          "end": 24,
+          "value": "lin.xiaolan@example.test",
+          "label": "email",
+          "displayLabel": "邮箱",
+          "source": "builtin",
+          "ruleId": "builtin:email",
+          "confidence": 0.98,
+          "entityId": "ent_0004",
+          "alias": "〈邮箱1〉",
+          "accepted": true,
+          "status": "accepted",
+          "manual": false
+        },
+        {
+          "id": "hit_000014",
+          "recordId": "rec_1a663c75bde048f8a47d",
+          "unitId": "u000029",
+          "start": 0,
+          "end": 19,
+          "value": "6222 0212 3456 7894",
+          "label": "bank_card",
+          "displayLabel": "银行卡号",
+          "source": "builtin",
+          "ruleId": "builtin:bank_card",
+          "confidence": 0.95,
+          "entityId": "ent_0005",
+          "alias": "〈银行卡号1〉",
+          "accepted": true,
+          "status": "accepted",
+          "manual": false
+        },
+        {
+          "id": "hit_000015",
+          "recordId": "rec_1a663c75bde048f8a47d",
+          "unitId": "u000033",
+          "start": 0,
+          "end": 11,
+          "value": "13800138000",
+          "label": "phone",
+          "displayLabel": "手机号",
+          "source": "builtin",
+          "ruleId": "builtin:cn_mobile",
+          "confidence": 0.96,
+          "entityId": "ent_0003",
+          "alias": "〈手机号1〉",
+          "accepted": true,
+          "status": "accepted",
+          "manual": false
+        },
+        {
+          "id": "hit_000016",
+          "recordId": "rec_1a663c75bde048f8a47d",
+          "unitId": "u000035",
+          "start": 0,
+          "end": 24,
+          "value": "lin.xiaolan@example.test",
+          "label": "email",
+          "displayLabel": "邮箱",
+          "source": "builtin",
+          "ruleId": "builtin:email",
+          "confidence": 0.98,
+          "entityId": "ent_0004",
+          "alias": "〈邮箱1〉",
+          "accepted": true,
+          "status": "accepted",
+          "manual": false
+        },
+        {
+          "id": "hit_000017",
+          "recordId": "rec_1a663c75bde048f8a47d",
+          "unitId": "u000037",
+          "start": 0,
+          "end": 4,
+          "value": "晨星科技",
+          "label": "custom_keyword",
+          "displayLabel": "自定义关键词",
+          "source": "custom_keyword",
+          "ruleId": "kw_837fa1b982",
+          "confidence": 1,
+          "entityId": "ent_0002",
+          "alias": "〈自定义关键词2〉",
+          "accepted": true,
+          "status": "accepted",
+          "manual": false
+        }
+      ],
+      "entities": [
+        {
+          "entityId": "ent_0001",
+          "label": "custom_keyword",
+          "displayLabel": "自定义关键词",
+          "original": "星海计划",
+          "alias": "〈项目A〉",
+          "fixed": true,
+          "createdAt": "2026-12-23T05:31:55+00:00",
+          "sourceRuleIds": [
+            "kw_3a4fa92c88"
+          ],
+          "hitCount": 4,
+          "acceptedCount": 4
+        },
+        {
+          "entityId": "ent_0002",
+          "label": "custom_keyword",
+          "displayLabel": "自定义关键词",
+          "original": "晨星科技",
+          "alias": "〈自定义关键词2〉",
+          "fixed": false,
+          "createdAt": "2026-12-23T05:31:55+00:00",
+          "sourceRuleIds": [
+            "kw_837fa1b982"
+          ],
+          "hitCount": 4,
+          "acceptedCount": 4
+        },
+        {
+          "entityId": "ent_0003",
+          "label": "phone",
+          "displayLabel": "手机号",
+          "original": "13800138000",
+          "alias": "〈手机号1〉",
+          "fixed": false,
+          "createdAt": "2026-12-23T05:31:55+00:00",
+          "sourceRuleIds": [
+            "builtin:cn_mobile"
+          ],
+          "hitCount": 7,
+          "acceptedCount": 6
+        },
+        {
+          "entityId": "ent_0004",
+          "label": "email",
+          "displayLabel": "邮箱",
+          "original": "lin.xiaolan@example.test",
+          "alias": "〈邮箱1〉",
+          "fixed": false,
+          "createdAt": "2026-12-23T05:31:55+00:00",
+          "sourceRuleIds": [
+            "builtin:email"
+          ],
+          "hitCount": 5,
+          "acceptedCount": 5
+        },
+        {
+          "entityId": "ent_0005",
+          "label": "bank_card",
+          "displayLabel": "银行卡号",
+          "original": "6222 0212 3456 7894",
+          "alias": "〈银行卡号1〉",
+          "fixed": false,
+          "createdAt": "2026-12-23T05:31:55+00:00",
+          "sourceRuleIds": [
+            "builtin:bank_card"
+          ],
+          "hitCount": 3,
+          "acceptedCount": 3
+        },
+        {
+          "entityId": "ent_0006",
+          "label": "phone",
+          "displayLabel": "手机号",
+          "original": "13900139000",
+          "alias": "〈手机号2〉",
+          "fixed": false,
+          "createdAt": "2026-12-23T05:31:55+00:00",
+          "sourceRuleIds": [
+            "builtin:cn_mobile"
+          ],
+          "hitCount": 4,
+          "acceptedCount": 4
+        },
+        {
+          "entityId": "ent_0007",
+          "label": "email",
+          "displayLabel": "邮箱",
+          "original": "zhou.mingyuan@example.test",
+          "alias": "〈邮箱2〉",
+          "fixed": false,
+          "createdAt": "2026-12-23T05:31:55+00:00",
+          "sourceRuleIds": [
+            "builtin:email"
+          ],
+          "hitCount": 3,
+          "acceptedCount": 3
+        },
+        {
+          "entityId": "ent_0008",
+          "label": "bank_card",
+          "displayLabel": "银行卡号",
+          "original": "4111 1111 1111 1111",
+          "alias": "〈银行卡号2〉",
+          "fixed": false,
+          "createdAt": "2026-12-23T05:31:55+00:00",
+          "sourceRuleIds": [
+            "builtin:bank_card"
+          ],
+          "hitCount": 2,
+          "acceptedCount": 2
+        },
+        {
+          "entityId": "ent_0009",
+          "label": "id_card",
+          "displayLabel": "身份证号",
+          "original": "11010519491231002X",
+          "alias": "〈身份证号1〉",
+          "fixed": false,
+          "createdAt": "2026-12-23T05:31:55+00:00",
+          "sourceRuleIds": [
+            "builtin:cn_id_card"
+          ],
+          "hitCount": 3,
+          "acceptedCount": 3
+        },
+        {
+          "entityId": "ent_0010",
+          "label": "manual",
+          "displayLabel": "手动标注",
+          "original": "林晓岚",
+          "alias": "〈联系人A〉",
+          "fixed": true,
+          "createdAt": "2026-12-23T05:31:58+00:00",
+          "sourceRuleIds": [
+            "manual"
+          ],
+          "hitCount": 1,
+          "acceptedCount": 1
+        }
+      ],
+      "revision": 6
+    },
+    "docx": {
+      "record": {
+        "recordId": "rec_a5086ffdccde4a5398b8",
+        "name": "员工入职与薪酬核对表_虚构.docx",
+        "relativePath": "员工入职与薪酬核对表_虚构.docx",
+        "format": "docx",
+        "size": 38827,
+        "sha256": "116706fa8eb4fcbd21c7e5edbdbef97864a1f3c131528cc3546e4c6663bbb4ca",
+        "warnings": [],
+        "coverage": {
+          "textExtraction": true,
+          "imageOcr": false,
+          "stories": [
+            "word/document.xml",
+            "word/footer1.xml",
+            "word/header1.xml"
+          ],
+          "partCount": 19
+        },
+        "adapter": "docx-ooxml",
+        "hitCount": 18,
+        "acceptedCount": 18
+      },
+      "units": [
+        {
+          "id": "u0001",
+          "kind": "docx_paragraph",
+          "label": "正文 · 段落 1",
+          "text": "员工入职与薪酬核对表"
+        },
+        {
+          "id": "u0002",
+          "kind": "docx_paragraph",
+          "label": "正文 · 段落 2",
+          "text": "虚构演示样本 · 不含任何真实个人或机构信息"
+        },
+        {
+          "id": "u0003",
+          "kind": "docx_paragraph",
+          "label": "正文 · 段落 3",
+          "text": "一、联系信息"
+        },
+        {
+          "id": "u0004",
+          "kind": "docx_paragraph",
+          "label": "正文 · 段落 4",
+          "text": "联系人：林晓岚（虚构），手机：13800138000，备用电话：13900139000。"
+        },
+        {
+          "id": "u0005",
+          "kind": "docx_paragraph",
+          "label": "正文 · 段落 5",
+          "text": "电子邮箱：lin.xiaolan@example.test。"
+        },
+        {
+          "id": "u0006",
+          "kind": "docx_paragraph",
+          "label": "正文 · 段落 6",
+          "text": "跨片段复核手机：13800138000（与上方为同一虚构号码）。"
+        },
+        {
+          "id": "u0007",
+          "kind": "docx_paragraph",
+          "label": "正文 · 段落 7",
+          "text": "二、证件与账户"
+        },
+        {
+          "id": "u0008",
+          "kind": "docx_paragraph",
+          "label": "正文 · 段落 8",
+          "text": "身份证号：11010519491231002X。"
+        },
+        {
+          "id": "u0009",
+          "kind": "docx_paragraph",
+          "label": "正文 · 段落 9",
+          "text": "工资卡号：6222 0212 3456 7894；备用卡号：4111 1111 1111 1111。"
+        },
+        {
+          "id": "u0010",
+          "kind": "docx_paragraph",
+          "label": "正文 · 段落 10",
+          "text": "三、项目与关键词"
+        },
+        {
+          "id": "u0011",
+          "kind": "docx_paragraph",
+          "label": "正文 · 段落 11",
+          "text": "所属项目：星海计划；合作单位：晨星科技（名称与机构均为虚构）。"
+        },
+        {
+          "id": "u0012",
+          "kind": "docx_paragraph",
+          "label": "正文 · 段落 12",
+          "text": "复核提示：请核对 13900139000 的备用联系人信息，并抄送 zhou.mingyuan@example.test。"
+        },
+        {
+          "id": "u0013",
+          "kind": "docx_paragraph",
+          "label": "表格 · 段落 13",
+          "text": "姓名"
+        },
+        {
+          "id": "u0014",
+          "kind": "docx_paragraph",
+          "label": "表格 · 段落 14",
+          "text": "部门"
+        },
+        {
+          "id": "u0015",
+          "kind": "docx_paragraph",
+          "label": "表格 · 段落 15",
+          "text": "联系电话"
+        },
+        {
+          "id": "u0016",
+          "kind": "docx_paragraph",
+          "label": "表格 · 段落 16",
+          "text": "电子邮箱"
+        },
+        {
+          "id": "u0017",
+          "kind": "docx_paragraph",
+          "label": "表格 · 段落 17",
+          "text": "身份证号"
+        },
+        {
+          "id": "u0018",
+          "kind": "docx_paragraph",
+          "label": "表格 · 段落 18",
+          "text": "林晓岚"
+        },
+        {
+          "id": "u0019",
+          "kind": "docx_paragraph",
+          "label": "表格 · 段落 19",
+          "text": "研发部"
+        },
+        {
+          "id": "u0020",
+          "kind": "docx_paragraph",
+          "label": "表格 · 段落 20",
+          "text": "13800138000"
+        },
+        {
+          "id": "u0021",
+          "kind": "docx_paragraph",
+          "label": "表格 · 段落 21",
+          "text": "lin.xiaolan@example.test"
+        },
+        {
+          "id": "u0022",
+          "kind": "docx_paragraph",
+          "label": "表格 · 段落 22",
+          "text": "11010519491231002X"
+        },
+        {
+          "id": "u0023",
+          "kind": "docx_paragraph",
+          "label": "表格 · 段落 23",
+          "text": "周明远"
+        },
+        {
+          "id": "u0024",
+          "kind": "docx_paragraph",
+          "label": "表格 · 段落 24",
+          "text": "设计部"
+        },
+        {
+          "id": "u0025",
+          "kind": "docx_paragraph",
+          "label": "表格 · 段落 25",
+          "text": "13900139000"
+        },
+        {
+          "id": "u0026",
+          "kind": "docx_paragraph",
+          "label": "表格 · 段落 26",
+          "text": "zhou.mingyuan@example.test"
+        },
+        {
+          "id": "u0027",
+          "kind": "docx_paragraph",
+          "label": "表格 · 段落 27",
+          "text": "仅演示首行证件号"
+        },
+        {
+          "id": "u0028",
+          "kind": "docx_paragraph",
+          "label": "页脚 · 段落 1",
+          "text": "仅供功能验证 · 虚构联系电话：13800138000"
+        },
+        {
+          "id": "u0029",
+          "kind": "docx_paragraph",
+          "label": "页眉 · 段落 1",
+          "text": "星海计划 · 内部演示（虚构）"
+        }
+      ],
+      "hits": [
+        {
+          "id": "hit_000018",
+          "recordId": "rec_a5086ffdccde4a5398b8",
+          "unitId": "u0004",
+          "start": 15,
+          "end": 26,
+          "value": "13800138000",
+          "label": "phone",
+          "displayLabel": "手机号",
+          "source": "builtin",
+          "ruleId": "builtin:cn_mobile",
+          "confidence": 0.96,
+          "entityId": "ent_0003",
+          "alias": "〈手机号1〉",
+          "accepted": true,
+          "status": "accepted",
+          "manual": false
+        },
+        {
+          "id": "hit_000019",
+          "recordId": "rec_a5086ffdccde4a5398b8",
+          "unitId": "u0004",
+          "start": 32,
+          "end": 43,
+          "value": "13900139000",
+          "label": "phone",
+          "displayLabel": "手机号",
+          "source": "builtin",
+          "ruleId": "builtin:cn_mobile",
+          "confidence": 0.96,
+          "entityId": "ent_0006",
+          "alias": "〈手机号2〉",
+          "accepted": true,
+          "status": "accepted",
+          "manual": false
+        },
+        {
+          "id": "hit_000020",
+          "recordId": "rec_a5086ffdccde4a5398b8",
+          "unitId": "u0005",
+          "start": 5,
+          "end": 29,
+          "value": "lin.xiaolan@example.test",
+          "label": "email",
+          "displayLabel": "邮箱",
+          "source": "builtin",
+          "ruleId": "builtin:email",
+          "confidence": 0.98,
+          "entityId": "ent_0004",
+          "alias": "〈邮箱1〉",
+          "accepted": true,
+          "status": "accepted",
+          "manual": false
+        },
+        {
+          "id": "hit_000021",
+          "recordId": "rec_a5086ffdccde4a5398b8",
+          "unitId": "u0006",
+          "start": 8,
+          "end": 19,
+          "value": "13800138000",
+          "label": "phone",
+          "displayLabel": "手机号",
+          "source": "builtin",
+          "ruleId": "builtin:cn_mobile",
+          "confidence": 0.96,
+          "entityId": "ent_0003",
+          "alias": "〈手机号1〉",
+          "accepted": true,
+          "status": "accepted",
+          "manual": false
+        },
+        {
+          "id": "hit_000022",
+          "recordId": "rec_a5086ffdccde4a5398b8",
+          "unitId": "u0008",
+          "start": 5,
+          "end": 23,
+          "value": "11010519491231002X",
+          "label": "id_card",
+          "displayLabel": "身份证号",
+          "source": "builtin",
+          "ruleId": "builtin:cn_id_card",
+          "confidence": 0.99,
+          "entityId": "ent_0009",
+          "alias": "〈身份证号1〉",
+          "accepted": true,
+          "status": "accepted",
+          "manual": false
+        },
+        {
+          "id": "hit_000023",
+          "recordId": "rec_a5086ffdccde4a5398b8",
+          "unitId": "u0009",
+          "start": 5,
+          "end": 24,
+          "value": "6222 0212 3456 7894",
+          "label": "bank_card",
+          "displayLabel": "银行卡号",
+          "source": "builtin",
+          "ruleId": "builtin:bank_card",
+          "confidence": 0.95,
+          "entityId": "ent_0005",
+          "alias": "〈银行卡号1〉",
+          "accepted": true,
+          "status": "accepted",
+          "manual": false
+        },
+        {
+          "id": "hit_000024",
+          "recordId": "rec_a5086ffdccde4a5398b8",
+          "unitId": "u0009",
+          "start": 30,
+          "end": 49,
+          "value": "4111 1111 1111 1111",
+          "label": "bank_card",
+          "displayLabel": "银行卡号",
+          "source": "builtin",
+          "ruleId": "builtin:bank_card",
+          "confidence": 0.95,
+          "entityId": "ent_0008",
+          "alias": "〈银行卡号2〉",
+          "accepted": true,
+          "status": "accepted",
+          "manual": false
+        },
+        {
+          "id": "hit_000025",
+          "recordId": "rec_a5086ffdccde4a5398b8",
+          "unitId": "u0011",
+          "start": 5,
+          "end": 9,
+          "value": "星海计划",
+          "label": "custom_keyword",
+          "displayLabel": "自定义关键词",
+          "source": "custom_keyword",
+          "ruleId": "kw_3a4fa92c88",
+          "confidence": 1,
+          "entityId": "ent_0001",
+          "alias": "〈项目A〉",
+          "accepted": true,
+          "status": "accepted",
+          "manual": false
+        },
+        {
+          "id": "hit_000026",
+          "recordId": "rec_a5086ffdccde4a5398b8",
+          "unitId": "u0011",
+          "start": 15,
+          "end": 19,
+          "value": "晨星科技",
+          "label": "custom_keyword",
+          "displayLabel": "自定义关键词",
+          "source": "custom_keyword",
+          "ruleId": "kw_837fa1b982",
+          "confidence": 1,
+          "entityId": "ent_0002",
+          "alias": "〈自定义关键词2〉",
+          "accepted": true,
+          "status": "accepted",
+          "manual": false
+        },
+        {
+          "id": "hit_000027",
+          "recordId": "rec_a5086ffdccde4a5398b8",
+          "unitId": "u0012",
+          "start": 9,
+          "end": 20,
+          "value": "13900139000",
+          "label": "phone",
+          "displayLabel": "手机号",
+          "source": "builtin",
+          "ruleId": "builtin:cn_mobile",
+          "confidence": 0.96,
+          "entityId": "ent_0006",
+          "alias": "〈手机号2〉",
+          "accepted": true,
+          "status": "accepted",
+          "manual": false
+        },
+        {
+          "id": "hit_000028",
+          "recordId": "rec_a5086ffdccde4a5398b8",
+          "unitId": "u0012",
+          "start": 34,
+          "end": 60,
+          "value": "zhou.mingyuan@example.test",
+          "label": "email",
+          "displayLabel": "邮箱",
+          "source": "builtin",
+          "ruleId": "builtin:email",
+          "confidence": 0.98,
+          "entityId": "ent_0007",
+          "alias": "〈邮箱2〉",
+          "accepted": true,
+          "status": "accepted",
+          "manual": false
+        },
+        {
+          "id": "hit_000029",
+          "recordId": "rec_a5086ffdccde4a5398b8",
+          "unitId": "u0020",
+          "start": 0,
+          "end": 11,
+          "value": "13800138000",
+          "label": "phone",
+          "displayLabel": "手机号",
+          "source": "builtin",
+          "ruleId": "builtin:cn_mobile",
+          "confidence": 0.96,
+          "entityId": "ent_0003",
+          "alias": "〈手机号1〉",
+          "accepted": true,
+          "status": "accepted",
+          "manual": false
+        },
+        {
+          "id": "hit_000030",
+          "recordId": "rec_a5086ffdccde4a5398b8",
+          "unitId": "u0021",
+          "start": 0,
+          "end": 24,
+          "value": "lin.xiaolan@example.test",
+          "label": "email",
+          "displayLabel": "邮箱",
+          "source": "builtin",
+          "ruleId": "builtin:email",
+          "confidence": 0.98,
+          "entityId": "ent_0004",
+          "alias": "〈邮箱1〉",
+          "accepted": true,
+          "status": "accepted",
+          "manual": false
+        },
+        {
+          "id": "hit_000031",
+          "recordId": "rec_a5086ffdccde4a5398b8",
+          "unitId": "u0022",
+          "start": 0,
+          "end": 18,
+          "value": "11010519491231002X",
+          "label": "id_card",
+          "displayLabel": "身份证号",
+          "source": "builtin",
+          "ruleId": "builtin:cn_id_card",
+          "confidence": 0.99,
+          "entityId": "ent_0009",
+          "alias": "〈身份证号1〉",
+          "accepted": true,
+          "status": "accepted",
+          "manual": false
+        },
+        {
+          "id": "hit_000032",
+          "recordId": "rec_a5086ffdccde4a5398b8",
+          "unitId": "u0025",
+          "start": 0,
+          "end": 11,
+          "value": "13900139000",
+          "label": "phone",
+          "displayLabel": "手机号",
+          "source": "builtin",
+          "ruleId": "builtin:cn_mobile",
+          "confidence": 0.96,
+          "entityId": "ent_0006",
+          "alias": "〈手机号2〉",
+          "accepted": true,
+          "status": "accepted",
+          "manual": false
+        },
+        {
+          "id": "hit_000033",
+          "recordId": "rec_a5086ffdccde4a5398b8",
+          "unitId": "u0026",
+          "start": 0,
+          "end": 26,
+          "value": "zhou.mingyuan@example.test",
+          "label": "email",
+          "displayLabel": "邮箱",
+          "source": "builtin",
+          "ruleId": "builtin:email",
+          "confidence": 0.98,
+          "entityId": "ent_0007",
+          "alias": "〈邮箱2〉",
+          "accepted": true,
+          "status": "accepted",
+          "manual": false
+        },
+        {
+          "id": "hit_000034",
+          "recordId": "rec_a5086ffdccde4a5398b8",
+          "unitId": "u0028",
+          "start": 16,
+          "end": 27,
+          "value": "13800138000",
+          "label": "phone",
+          "displayLabel": "手机号",
+          "source": "builtin",
+          "ruleId": "builtin:cn_mobile",
+          "confidence": 0.96,
+          "entityId": "ent_0003",
+          "alias": "〈手机号1〉",
+          "accepted": true,
+          "status": "accepted",
+          "manual": false
+        },
+        {
+          "id": "hit_000035",
+          "recordId": "rec_a5086ffdccde4a5398b8",
+          "unitId": "u0029",
+          "start": 0,
+          "end": 4,
+          "value": "星海计划",
+          "label": "custom_keyword",
+          "displayLabel": "自定义关键词",
+          "source": "custom_keyword",
+          "ruleId": "kw_3a4fa92c88",
+          "confidence": 1,
+          "entityId": "ent_0001",
+          "alias": "〈项目A〉",
+          "accepted": true,
+          "status": "accepted",
+          "manual": false
+        }
+      ],
+      "entities": [
+        {
+          "entityId": "ent_0001",
+          "label": "custom_keyword",
+          "displayLabel": "自定义关键词",
+          "original": "星海计划",
+          "alias": "〈项目A〉",
+          "fixed": true,
+          "createdAt": "2026-12-23T05:31:55+00:00",
+          "sourceRuleIds": [
+            "kw_3a4fa92c88"
+          ],
+          "hitCount": 4,
+          "acceptedCount": 4
+        },
+        {
+          "entityId": "ent_0002",
+          "label": "custom_keyword",
+          "displayLabel": "自定义关键词",
+          "original": "晨星科技",
+          "alias": "〈自定义关键词2〉",
+          "fixed": false,
+          "createdAt": "2026-12-23T05:31:55+00:00",
+          "sourceRuleIds": [
+            "kw_837fa1b982"
+          ],
+          "hitCount": 4,
+          "acceptedCount": 4
+        },
+        {
+          "entityId": "ent_0003",
+          "label": "phone",
+          "displayLabel": "手机号",
+          "original": "13800138000",
+          "alias": "〈手机号1〉",
+          "fixed": false,
+          "createdAt": "2026-12-23T05:31:55+00:00",
+          "sourceRuleIds": [
+            "builtin:cn_mobile"
+          ],
+          "hitCount": 7,
+          "acceptedCount": 6
+        },
+        {
+          "entityId": "ent_0004",
+          "label": "email",
+          "displayLabel": "邮箱",
+          "original": "lin.xiaolan@example.test",
+          "alias": "〈邮箱1〉",
+          "fixed": false,
+          "createdAt": "2026-12-23T05:31:55+00:00",
+          "sourceRuleIds": [
+            "builtin:email"
+          ],
+          "hitCount": 5,
+          "acceptedCount": 5
+        },
+        {
+          "entityId": "ent_0005",
+          "label": "bank_card",
+          "displayLabel": "银行卡号",
+          "original": "6222 0212 3456 7894",
+          "alias": "〈银行卡号1〉",
+          "fixed": false,
+          "createdAt": "2026-12-23T05:31:55+00:00",
+          "sourceRuleIds": [
+            "builtin:bank_card"
+          ],
+          "hitCount": 3,
+          "acceptedCount": 3
+        },
+        {
+          "entityId": "ent_0006",
+          "label": "phone",
+          "displayLabel": "手机号",
+          "original": "13900139000",
+          "alias": "〈手机号2〉",
+          "fixed": false,
+          "createdAt": "2026-12-23T05:31:55+00:00",
+          "sourceRuleIds": [
+            "builtin:cn_mobile"
+          ],
+          "hitCount": 4,
+          "acceptedCount": 4
+        },
+        {
+          "entityId": "ent_0007",
+          "label": "email",
+          "displayLabel": "邮箱",
+          "original": "zhou.mingyuan@example.test",
+          "alias": "〈邮箱2〉",
+          "fixed": false,
+          "createdAt": "2026-12-23T05:31:55+00:00",
+          "sourceRuleIds": [
+            "builtin:email"
+          ],
+          "hitCount": 3,
+          "acceptedCount": 3
+        },
+        {
+          "entityId": "ent_0008",
+          "label": "bank_card",
+          "displayLabel": "银行卡号",
+          "original": "4111 1111 1111 1111",
+          "alias": "〈银行卡号2〉",
+          "fixed": false,
+          "createdAt": "2026-12-23T05:31:55+00:00",
+          "sourceRuleIds": [
+            "builtin:bank_card"
+          ],
+          "hitCount": 2,
+          "acceptedCount": 2
+        },
+        {
+          "entityId": "ent_0009",
+          "label": "id_card",
+          "displayLabel": "身份证号",
+          "original": "11010519491231002X",
+          "alias": "〈身份证号1〉",
+          "fixed": false,
+          "createdAt": "2026-12-23T05:31:55+00:00",
+          "sourceRuleIds": [
+            "builtin:cn_id_card"
+          ],
+          "hitCount": 3,
+          "acceptedCount": 3
+        }
+      ],
+      "revision": 6
+    }
+  }
+}

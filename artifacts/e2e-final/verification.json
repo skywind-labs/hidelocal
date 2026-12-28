@@ -1,0 +1,297 @@
+{
+  "ok": true,
+  "projectId": "prj_ffdc36d8dd8242f2bee5",
+  "exportId": "exp_cc5571dffd674c8cbca5",
+  "checksPassed": 23,
+  "checks": [
+    {
+      "check": "项目与导出标识",
+      "result": "PASS",
+      "detail": {
+        "projectId": "prj_ffdc36d8dd8242f2bee5",
+        "exportId": "exp_cc5571dffd674c8cbca5",
+        "revision": 6
+      }
+    },
+    {
+      "check": "服务端统计（真实用户操作）",
+      "result": "PASS",
+      "detail": {
+        "files": 2,
+        "hits": 36,
+        "accepted": 35,
+        "rejected": 1,
+        "manual": 1
+      }
+    },
+    {
+      "check": "原始浏览器候选：10 个实体（含手动实体）",
+      "result": "PASS",
+      "detail": {
+        "〈项目A〉": "星海计划",
+        "〈自定义关键词2〉": "晨星科技",
+        "〈手机号1〉": "13800138000",
+        "〈邮箱1〉": "lin.xiaolan@example.test",
+        "〈银行卡号1〉": "6222 0212 3456 7894",
+        "〈手机号2〉": "13900139000",
+        "〈邮箱2〉": "zhou.mingyuan@example.test",
+        "〈银行卡号2〉": "4111 1111 1111 1111",
+        "〈身份证号1〉": "11010519491231002X",
+        "〈联系人A〉": "林晓岚"
+      }
+    },
+    {
+      "check": "原始测试文件未被改写",
+      "result": "PASS",
+      "detail": {
+        "docx": "116706fa8eb4fcbd21c7e5edbdbef97864a1f3c131528cc3546e4c6663bbb4ca",
+        "xlsx": "4f88a9d8fe84cd4dbb36c9f34786f713c887de5dbaddcb4ec4e0307d82c94fc7"
+      }
+    },
+    {
+      "check": "DOCX 实下载副本与导出回执哈希一致",
+      "result": "PASS",
+      "detail": {
+        "bytes": 20980,
+        "sha256": "d33558f13c98050462d9fbc1b14d7654b10c7c3e72b97490d8027129323f6e89",
+        "different_from_original": true
+      }
+    },
+    {
+      "check": "XLSX 实下载副本与导出回执哈希一致",
+      "result": "PASS",
+      "detail": {
+        "bytes": 6125,
+        "sha256": "3e32da2843c646cb4af8370f033baf43bbbbd0786b516e8850cc3c682e0f2f3a",
+        "different_from_original": true
+      }
+    },
+    {
+      "check": "OOXML ZIP 完整性、无宏/OLE/ActiveX/外部关系",
+      "result": "PASS",
+      "detail": {
+        "docx": {
+          "members": 12,
+          "crc_ok": true,
+          "required_main_part": true,
+          "relationship_files": 2,
+          "disallowed_active_parts": [],
+          "external_relationships": [],
+          "macro_or_ole_content_types": []
+        },
+        "xlsx": {
+          "members": 8,
+          "crc_ok": true,
+          "required_main_part": true,
+          "relationship_files": 2,
+          "disallowed_active_parts": [],
+          "external_relationships": [],
+          "macro_or_ole_content_types": []
+        }
+      }
+    },
+    {
+      "check": "DOCX 正文/表格/页眉页脚/首页的可见结构逐项等于预期",
+      "result": "PASS",
+      "detail": {
+        "nonempty_body_paragraphs": 12,
+        "tables": 1,
+        "sections": 1
+      }
+    },
+    {
+      "check": "人工补标仅作用于选定位置：DOCX 未选中同名文本保持原样",
+      "result": "PASS",
+      "detail": {
+        "unmarked_name_occurrences_in_docx": 2,
+        "manual_alias_in_docx": 0
+      }
+    },
+    {
+      "check": "XLSX 每个单元格（含隐藏表）逐项等于预期",
+      "result": "PASS",
+      "detail": {
+        "sheets": [
+          [
+            "供应商结算清单",
+            "visible",
+            7,
+            7
+          ],
+          [
+            "隐藏核对表",
+            "hidden",
+            5,
+            2
+          ]
+        ],
+        "cells_checked": 59
+      }
+    },
+    {
+      "check": "XLSX 选择性取消仅保留指定手机号单元格，其同值实体仍在其他位置脱敏",
+      "result": "PASS",
+      "detail": {
+        "D5": "13800138000",
+        "C5": "〈联系人A〉",
+        "C7": "林晓岚",
+        "hidden_phone": "〈手机号1〉"
+      }
+    },
+    {
+      "check": "XLSX 隐藏核对表保留隐藏状态且正常脱敏",
+      "result": "PASS",
+      "detail": {
+        "hidden_sheet": "隐藏核对表",
+        "hidden_cells_redacted": [
+          "B3",
+          "B4",
+          "B5"
+        ]
+      }
+    },
+    {
+      "check": "已采用脱敏的 35 处与导出中 35 个代号一一对应",
+      "result": "PASS",
+      "detail": {
+        "〈项目A〉": 4,
+        "〈自定义关键词2〉": 4,
+        "〈手机号1〉": 6,
+        "〈邮箱1〉": 5,
+        "〈银行卡号1〉": 3,
+        "〈手机号2〉": 4,
+        "〈邮箱2〉": 3,
+        "〈银行卡号2〉": 2,
+        "〈身份证号1〉": 3,
+        "〈联系人A〉": 1
+      }
+    },
+    {
+      "check": "可见文本中原文残留仅为明确未替换项（1 处取消 + 3 处未补标同名）",
+      "result": "PASS",
+      "detail": {
+        "星海计划": 0,
+        "晨星科技": 0,
+        "13800138000": 1,
+        "lin.xiaolan@example.test": 0,
+        "6222 0212 3456 7894": 0,
+        "13900139000": 0,
+        "zhou.mingyuan@example.test": 0,
+        "4111 1111 1111 1111": 0,
+        "11010519491231002X": 0,
+        "林晓岚": 3
+      }
+    },
+    {
+      "check": "原始敏感示例确实存在于测试源（负控）",
+      "result": "PASS",
+      "detail": {
+        "original_xlsx_phone_cells": 3,
+        "original_xlsx_name_cells": 2
+      }
+    },
+    {
+      "check": "仅下载一份映射 JSON",
+      "result": "PASS",
+      "detail": [
+        "alias-map-exp_cc5571dffd674c8cbca5.json"
+      ]
+    },
+    {
+      "check": "映射 schema / 项目 / 修订 / 无冲突",
+      "result": "PASS",
+      "detail": {
+        "schema": "lm.alias-map/1",
+        "projectId": "prj_ffdc36d8dd8242f2bee5",
+        "revision": 6,
+        "hideAliasVariantsOnExport": true,
+        "conflicts": []
+      }
+    },
+    {
+      "check": "映射含 10 个唯一实体，代号与别名变体正确",
+      "result": "PASS",
+      "detail": [
+        "〈项目A〉",
+        "〈自定义关键词2〉",
+        "〈手机号1〉",
+        "〈邮箱1〉",
+        "〈银行卡号1〉",
+        "〈手机号2〉",
+        "〈邮箱2〉",
+        "〈银行卡号2〉",
+        "〈身份证号1〉",
+        "〈联系人A〉"
+      ]
+    },
+    {
+      "check": "映射只保留 Vault 引用与 HMAC 主题键，不内嵌原值",
+      "result": "PASS",
+      "detail": {
+        "plaintext_originals_found": 0,
+        "vault_refs": 10,
+        "subject_key_algorithm": "HMAC-SHA-256"
+      }
+    },
+    {
+      "check": "下载映射与导出账本私有映射内容一致（JSON 语义相同；传输时压缩空白）",
+      "result": "PASS",
+      "detail": {
+        "download_sha256": "50b4dd03a7b1024ceaf682b3fd8a291c0df038ac86b69804ab13dd755519d1f7",
+        "private_sha256": "580f70b1aff1988427d5ce477a11ce393bc6752eb99ad8e6d4dd3c4f6c2f6b5e",
+        "download_bytes": 4463,
+        "private_bytes": 5792,
+        "json_equal": true
+      }
+    },
+    {
+      "check": "外部 AI 文本还原：实际 UI=API=独立按代号表计算的结果",
+      "result": "PASS",
+      "detail": {
+        "characters": 253,
+        "replaced": 10,
+        "usedAliases": 10,
+        "exportId": "exp_cc5571dffd674c8cbca5"
+      }
+    },
+    {
+      "check": "还原仅替换已选导出中的命中代号；未知代号与未匹配占位保持",
+      "result": "PASS",
+      "detail": {
+        "replaced": 10,
+        "used_aliases": 10,
+        "unmatched_placeholders_preserved": [
+          "〈手机号99〉",
+          "〈自定义关键词1〉"
+        ]
+      }
+    },
+    {
+      "check": "浏览器实际资源来源仅为本机回环地址",
+      "result": "PASS",
+      "detail": {
+        "resourceOrigins": [
+          "http://127.0.0.1:8792"
+        ],
+        "href": "http://127.0.0.1:8792/?run=final-1798003912300"
+      }
+    }
+  ],
+  "artifacts": {
+    "docx": {
+      "name": "员工入职与薪酬核对表_虚构.docx",
+      "sha256": "d33558f13c98050462d9fbc1b14d7654b10c7c3e72b97490d8027129323f6e89",
+      "bytes": 20980
+    },
+    "xlsx": {
+      "name": "供应商结算清单_虚构.xlsx",
+      "sha256": "3e32da2843c646cb4af8370f033baf43bbbbd0786b516e8850cc3c682e0f2f3a",
+      "bytes": 6125
+    },
+    "aliasMap": {
+      "name": "alias-map-exp_cc5571dffd674c8cbca5.json",
+      "sha256": "50b4dd03a7b1024ceaf682b3fd8a291c0df038ac86b69804ab13dd755519d1f7",
+      "bytes": 4463
+    }
+  }
+}

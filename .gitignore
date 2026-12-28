@@ -1,0 +1,67 @@
+# ============================================================
+# 隐文 · LOCAL（hidelocal） .gitignore
+# 原则：
+#   1) 能重新构建 / 重新生成的产物不入库；
+#   2) 本机运行数据、加密保险库、密钥、日志绝不入库；
+#   3) 源码、测试、演示夹具、文档、ui/dist 预构建前端需要入库。
+# ============================================================
+
+# ---------- Python 缓存与虚拟环境 ----------
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+.eggs/
+.venv/
+venv/
+
+# ---------- 前端依赖 ----------
+# 注意：ui/dist 是已构建好的前端成品（约 0.5 MB，launcher 直接托管），
+#       必须入库，所以下面只忽略 node_modules 与临时构建信息。
+node_modules/
+ui/.vite/
+*.tsbuildinfo
+
+# ---------- 打包 / 分发产物（体积大、可重建）----------
+# 只匹配项目根下的 build/、dist/，避免误伤 ui/dist
+/build/
+/dist/
+*.exe
+*.msi
+*.zip
+*.7z
+*.tar.gz
+
+# ---------- 本机运行数据与凭据（绝不入库）----------
+/data/
+*.db
+*.sqlite
+*.sqlite3
+*.pem
+*.key
+*.p12
+*.pfx
+.env
+.env.*
+*.log
+
+# ---------- 测试与验收产物（可重新生成）----------
+# 默认全部忽略；仅保留 VERIFICATION.md 直接引用的证据文件，避免文档链接失效
+artifacts/**
+!artifacts/e2e-final/
+artifacts/e2e-final/*
+!artifacts/e2e-final/evidence/
+!artifacts/e2e-final/evidence/**
+!artifacts/e2e-final/verification.json
+!artifacts/e2e-p1/
+artifacts/e2e-p1/*
+!artifacts/e2e-p1/evidence-*.png
+!artifacts/ui-preview-smoke/
+artifacts/ui-preview-smoke/*
+!artifacts/ui-preview-smoke/round16-locator.png

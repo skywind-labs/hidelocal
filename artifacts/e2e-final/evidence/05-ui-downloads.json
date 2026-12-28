@@ -1,0 +1,23 @@
+{
+  "downloadLog": [
+    {
+      "suggested": "alias-map-exp_cc5571dffd674c8cbca5.json",
+      "name": "alias-map-exp_cc5571dffd674c8cbca5.json",
+      "target": "D:/test/craft_anything/app/artifacts/e2e-final/downloads/alias-map-exp_cc5571dffd674c8cbca5.json"
+    },
+    {
+      "suggested": "供应商结算清单_虚构.xlsx",
+      "name": "供应商结算清单_虚构.xlsx",
+      "target": "D:/test/craft_anything/app/artifacts/e2e-final/downloads/供应商结算清单_虚构.xlsx"
+    },
+    {
+      "suggested": "员工入职与薪酬核对表_虚构.docx",
+      "name": "员工入职与薪酬核对表_虚构.docx",
+      "target": "D:/test/craft_anything/app/artifacts/e2e-final/downloads/员工入职与薪酬核对表_虚构.docx"
+    }
+  ],
+  "handoffUi": {
+    "latestText": "最新导出已就绪\n\n2026年12月23日 13:32 12/23 13:32\n·\nexp_cc5571dffd674c8cbca5\n\n修订 v6\n导出复检提示\n供应商结算清单_虚构.xlsx：人工保留了 1 处命中未脱敏，副本中仍含对应原文。\n供应商结算清单_虚构.xlsx：工作簿含隐藏工作表（隐藏核对表）：隐藏表文本同样参与识别并在导出时处理。\n脱敏后的文件副本\n2 份\n供应商结算清单_虚构.xlsx\n6.0 KB\n1 条提示\n下载副本\n员工入职与薪酬核对表_虚构.docx\n20 KB\n下载副本\n私密代号映射表\n\n仅含代号、变体与 Vault 引用，不含原值明文 · JSON · 10 个实体\n\n下载私密映射表\n\n还原需本机 Vault 配合，映射表请单独保存在可信设备，不要发给外部 AI 或与副本混放。\n\n本地保存位置",
+    "restoreDisabled": true
+  }
+}
