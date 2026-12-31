@@ -94,7 +94,7 @@ def _normalize_header(raw_header: Any, target: str) -> dict[str, Any] | None:
 
 def normalize_rules(raw: Any) -> dict[str, Any]:
     if raw is None:
-        return {"extended": False, "stat_ner": False, "disabled_builtin": [], "custom": [], "whitelist": []}
+        return {"extended": False, "stat_ner": False, "zh_context": True, "disabled_builtin": [], "custom": [], "whitelist": []}
     if not isinstance(raw, dict):
         raise AppError("规则配置格式不合法", code="INVALID_RULE", status_code=422)
     extended = raw.get("extended", False)
@@ -103,6 +103,9 @@ def normalize_rules(raw: Any) -> dict[str, Any]:
     stat_ner = raw.get("stat_ner", False)
     if not isinstance(stat_ner, bool):
         raise AppError("stat_ner 需为布尔值", code="INVALID_RULE", status_code=422)
+    zh_context = raw.get("zh_context", True)
+    if not isinstance(zh_context, bool):
+        raise AppError("zh_context 需为布尔值", code="INVALID_RULE", status_code=422)
     source_disabled = raw.get("disabled_builtin", [])
     known_builtin_ids = {rule.id for rule in all_builtin_rules()}
     if not isinstance(source_disabled, list) or len(source_disabled) > len(known_builtin_ids):
@@ -189,6 +192,7 @@ def normalize_rules(raw: Any) -> dict[str, Any]:
     return {
         "extended": extended,
         "stat_ner": stat_ner,
+        "zh_context": zh_context,
         "disabled_builtin": disabled_out,
         "custom": custom_out,
         "whitelist": whitelist_out,

@@ -21,6 +21,10 @@
 | [FINAL_PRODUCT_ASSESSMENT.md](FINAL_PRODUCT_ASSESSMENT.md) | 2026-12-25 | 最终产品评估（战略修订版）：定位、市场、技术路线与预算。 |
 | [upgrade.md](upgrade.md) | 2026-12-25 | 战略修订任务书：定位调整为通用本地脱敏工具，提出规则库管理需求。 |
 | [upgrade_result.md](upgrade_result.md) | 2026-12-25 | 规则库管理改造第一阶段落地记录与便携包验收。 |
+| [update v1.md](update%20v1.md) | 2026-12-30 | 产品战略调整与实施方案（修订版）：定位、架构、Desktop 2.0 / Engine / API / Audit 路线与本轮 A–F 评估任务书。 |
+| [update_v1_result.md](update_v1_result.md) | 2026-12-31 | update v1 第一轮任务 A–F 评估与重构设计报告（只读审查 + 实测基线：85 passed / 5 skipped）。 |
+| [update v2.md](update%20v2.md) | 2026-12-31 | update v2 产品改造总方案：中文敏感识别、三步审阅 UI、导出安全门及后续阶段路线。 |
+| [update_v2_result.md](update_v2_result.md) | 2026-12-31 | update v2 开发交付与验证报告：阶段 1–3 实现、合成语料回归、已知边界与后续建议。 |
 
 ## 3. 交接、现状与验收
 
@@ -29,6 +33,7 @@
 | [HANDOVER.md](HANDOVER.md) | 2026-12-25 | 跨电脑交接文档：已交付范围、未覆盖边界与迁移说明。 |
 | [STATUS_AND_ROADMAP.md](STATUS_AND_ROADMAP.md) | 2026-12-25 | 功能现状与演进路线盘点（能力边界、实现方式、待办优先级）。 |
 | [amount_redaction_0.2.1.md](amount_redaction_0.2.1.md) | 2026-12-25 | 0.2.1 金额脱敏修订的根因、回归与便携包黑盒验收。 |
+| [PROJECT_REVIEW_HANDBOOK_20261230.md](PROJECT_REVIEW_HANDBOOK_20261230.md) | 2026-12-30 | 交给外部评审 AI 的项目现状说明书：当前能力、主流程、已知失配与评审问题清单。 |
 
 ## 4. 项目根目录的配套文档
 

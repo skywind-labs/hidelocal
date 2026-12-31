@@ -5,22 +5,26 @@ import json
 import os
 import re
 import shutil
+import unicodedata
 import uuid
 from collections import Counter
 from collections.abc import Callable
 from datetime import datetime, timezone
 
 from ..domain.aliases import redacted_value, subject_key
+from ..domain.categories import category_for
 from ..domain.contracts import ExportFile, ExportRecord, Project, Record
 from ..domain.errors import AppError, ConflictError
 from ..domain.ruleset import rules_audit_payload
 from ..engines import RedactionEdit
 from .store import ENGINES
+from .review_plan import build_review_plan
 
 
 TaskProgress = Callable[[int, int, str], None]
 TaskCancelled = Callable[[], bool]
 REPORT_SCHEMA = "offline-docmask/export-report/1"
+REPORT_VERSION = 2
 _MODES = ("alias", "partial", "full", "blank")
 
 
@@ -66,6 +70,62 @@ def export_report(export: ExportRecord) -> dict | None:
     return data
 
 
+def _normalise_semantic(text: str) -> str:
+    value = unicodedata.normalize("NFKC", text)
+    return re.sub(r"[\s\u200b-\u200f\ufeff]+", "", value)
+
+
+def _semantic_recheck(
+    engine,
+    record: Record,
+    dest,
+    originals: list[str],
+    expected_units: dict[str, str],
+) -> dict:
+    """Reparse the rendered artifact and scan its visible units once more.
+
+    This is deliberately independent from the renderer's in-memory plan: a
+    successful write alone is not evidence that the artifact is safe.  Any
+    parse error or surviving accepted original fails the whole atomic export.
+    """
+    try:
+        reparsed = engine.extract(dest, display_name=record.name)
+        output_text = "\n".join(unit.text or "" for unit in reparsed.units)
+        normalised_output = _normalise_semantic(output_text)
+        normalised_expected = _normalise_semantic("\n".join(expected_units.values()))
+        if normalised_expected and not normalised_output:
+            raise ValueError("重新解析后未找到可见文本")
+        surviving: list[str] = []
+        checked = 0
+        for value in originals:
+            needle = _normalise_semantic(value)
+            if not needle:
+                continue
+            checked += 1
+            # Rejected occurrences (or an unmarked duplicate of a manually
+            # marked value) are legitimately present in the approved expected
+            # text.  Compare occurrence counts: a renderer that failed to
+            # replace an accepted occurrence produces more copies in the
+            # re-parsed artifact than in the reviewed expectation.
+            if normalised_output.count(needle) > normalised_expected.count(needle):
+                surviving.append(value)
+        if surviving:
+            raise ValueError(f"语义复扫仍发现 {len(surviving)} 个已接受原值")
+    except AppError:
+        raise
+    except Exception as exc:
+        raise AppError(
+            f"输出重新解析/语义复扫失败：{exc}", code="EXPORT_SEMANTIC_RECHECK_FAILED", status_code=422
+        ) from exc
+    return {
+        "status": "passed",
+        "parser": reparsed.adapter,
+        "units": len(reparsed.units),
+        "checkedOriginals": checked,
+        "survivingOriginals": 0,
+    }
+
+
 def preview_redaction(project: Project, record: Record) -> dict:
     """按当前勾选、别名与模式在内存中计算导出后的文本。
 
@@ -75,7 +135,7 @@ def preview_redaction(project: Project, record: Record) -> dict:
 
     units = record.units_by_id()
     edits_by_unit: dict[str, list[tuple[int, int, str]]] = {}
-    counts = {"replaced": 0, "retained": 0, "removedWithCarrier": 0, "manualReplaced": 0}
+    counts = {"replaced": 0, "retained": 0, "disabledCategory": 0, "removedWithCarrier": 0, "manualReplaced": 0}
     modes = _mode_counts()
     removed_units: set[str] = set()
     in_place_media = (
@@ -92,6 +152,10 @@ def preview_redaction(project: Project, record: Record) -> dict:
             continue
         if hit.status != "accepted":
             counts["retained"] += 1
+            continue
+        if category_for(hit.label, hit.source) not in project.category_selection:
+            counts["retained"] += 1
+            counts["disabledCategory"] += 1
             continue
         entity = project.entities.get(hit.entity_key)
         if entity is None or hit.end > len(unit.text) or unit.text[hit.start : hit.end] != hit.value:
@@ -145,6 +209,7 @@ def _make_report(
     by_label: Counter,
     warnings: list[str],
     entity_count: int,
+    verification: dict | None = None,
 ) -> dict:
     totals = {
         "files": len(file_metrics),
@@ -230,8 +295,22 @@ def _make_report(
         share_label = "命中仅位于已移除的媒体载体中"
     else:
         share_label = "本次没有需要替换的命中"
+    verification = verification or {"status": "passed", "records": []}
+    semantic_passed = all(item.get("semantic", {}).get("status") == "passed" for item in verification.get("records", []))
+    safe = totals["retained"] == 0 and totals["replaced"] > 0 and verification.get("status") == "passed" and semantic_passed
+    if not safe and totals["retained"] == 0:
+        # Legacy reports used to infer safety solely from replacement counts.
+        # Keep the top-level field conservative and explain why when a new
+        # report cannot establish full coverage.
+        if verification.get("status") != "passed":
+            share_label = "输出尚未通过安全复核，不能直接对外发送"
+        elif totals["replaced"] == 0:
+            share_label = "本次没有可验证的脱敏替换，请人工确认后再共享"
+        else:
+            share_label = "复核未全部通过，对外发送前请人工检查"
     return {
         "schema": REPORT_SCHEMA,
+        "report_version": REPORT_VERSION,
         "projectId": project.id,
         "exportId": export_id,
         "createdAt": created_at,
@@ -241,10 +320,11 @@ def _make_report(
         "files": file_metrics,
         "byLabel": [{"label": label, "count": count} for label, count in sorted(by_label.items(), key=lambda item: (-item[1], item[0]))],
         "risks": risks,
-        "safeForExternalAI": totals["retained"] == 0 and totals["replaced"] > 0,
+        "safeForExternalAI": safe,
         "shareLabel": share_label,
         "embeddedMediaPolicy": media_policy,
         "rules": rules_audit_payload(project),
+        "verification": verification,
     }
 
 
@@ -254,7 +334,7 @@ def _build_mapping(project: Project) -> dict:
     for record in project.records.values():
         for hit in record.hits.values():
             entity = project.entities.get(hit.entity_key)
-            if hit.status != "accepted" or entity is None or _effective_mode(project, entity, hit) != "alias":
+            if hit.status != "accepted" or category_for(hit.label, hit.source) not in project.category_selection or entity is None or _effective_mode(project, entity, hit) != "alias":
                 continue
             used_keys.add(hit.entity_key)
             rules = accepted_rule_ids.setdefault(hit.entity_key, [])
@@ -306,6 +386,13 @@ def export_project(
 ) -> ExportRecord:
     if not project.records:
         raise AppError("项目中没有可导出的文件", code="NOTHING_TO_EXPORT", status_code=409)
+    plan = build_review_plan(project)
+    if not plan["summary"]["canExport"]:
+        blockers = plan["summary"]["blockers"]
+        detail = "；".join(item["title"] for item in blockers[:3]) or "请完成导出前检查"
+        raise AppError(
+            f"导出前检查未通过：{detail}", code="EXPORT_PRECHECK_FAILED", status_code=409
+        )
     _check_task_cancelled(cancel)
     assert project.runtime_dir is not None
     export_id = "exp_" + uuid.uuid4().hex[:20]
@@ -331,6 +418,7 @@ def export_project(
     mapping_eligible: dict[str, bool] = {}
     warnings: list[str] = []
     file_metrics: list[dict] = []
+    verification_records: list[dict] = []
     by_label: Counter = Counter()
     mapping = _build_mapping(project)
     media_policy = getattr(project, "embedded_media_policy", "strip")
@@ -370,6 +458,10 @@ def export_project(
                     rejected_counts[hit.value] = rejected_counts.get(hit.value, 0) + 1
                     metrics["retained"] += 1
                     continue
+                if category_for(hit.label, hit.source) not in project.category_selection:
+                    rejected_counts[hit.value] = rejected_counts.get(hit.value, 0) + 1
+                    metrics["retained"] += 1
+                    continue
                 entity = project.entities.get(hit.entity_key)
                 unit = units.get(hit.unit_id)
                 if entity is None or unit is None:
@@ -403,6 +495,7 @@ def export_project(
                     originals.discard(value)
                     allowed_originals[value] = count
             expected_units: dict[str, str] = {}
+            replaced_originals: set[str] = set(originals)
             for unit in record.extraction.units:
                 if unit.meta.get("removedOnExport"):
                     continue
@@ -439,6 +532,10 @@ def export_project(
                 allowed_originals=allowed_originals or None,
             **({"media_policy": media_policy} if record.format in {"docx", "pptx"} else {}),
             )
+            semantic = _semantic_recheck(engine, record, dest, sorted(replaced_originals), expected_units)
+            verification_records.append(
+                {"recordId": record.id, "status": "passed", "semantic": semantic}
+            )
             if rejected_counts:
                 warnings.append(
                     f"{record.relative_path}：人工保留了 {sum(rejected_counts.values())} 处命中未脱敏，副本中仍含对应原文。"
@@ -469,7 +566,11 @@ def export_project(
             progress(total_records, total_records, "写入私有映射并发布")
         _write_private_json(staging_private / "alias-map.json", mapping)
         rules_audit = rules_audit_payload(project)
-        report = _make_report(project, export_id, created_at, file_metrics, by_label, warnings, len(mapping.get("entities", [])))
+        verification = {"status": "passed", "records": verification_records}
+        report = _make_report(
+            project, export_id, created_at, file_metrics, by_label, warnings,
+            len(mapping.get("entities", [])), verification,
+        )
         _write_private_json(staging_private / "report.json", report)
         manifest = {
             "schema": "offline-docmask/export-manifest/1",
@@ -478,6 +579,8 @@ def export_project(
             "createdAt": created_at,
             "revision": project.revision,
             "verified": True,
+            "reportVersion": REPORT_VERSION,
+            "verification": verification,
             "reportSchema": REPORT_SCHEMA,
             "rules": {
                 "version": rules_audit["version"],

@@ -43,6 +43,30 @@ class HitStatusUpdate(BaseModel):
     accepted: bool
 
 
+class HitReviewUpdate(BaseModel):
+    status: str
+
+
+class HitBatchReview(BaseModel):
+    hitIds: list[str] = Field(max_length=5000)
+    status: str
+
+
+class HitReviewRestoreItem(BaseModel):
+    hitId: str = Field(min_length=1, max_length=160)
+    status: str
+
+
+class HitReviewRestore(BaseModel):
+    # Undo/redo history may need to put a low-confidence item back to suggestion.
+    # This endpoint is intentionally separate from explicit human review status.
+    items: list[HitReviewRestoreItem] = Field(max_length=5000)
+
+
+class CategoryUpdate(BaseModel):
+    categories: list[str] = Field(max_length=64)
+
+
 class HitNoteUpdate(BaseModel):
     # 宽松的传输上限；业务上限 300 字符由 Store 统一校验并返回稳定错误码。
     note: str = Field(max_length=2000)
@@ -67,6 +91,7 @@ class RestoreRequest(BaseModel):
 class RulesUpdate(BaseModel):
     extended: bool = False
     stat_ner: bool = False
+    zh_context: bool = True
     disabled_builtin: list[str] = Field(default_factory=list, max_length=20)
     custom: list[dict[str, Any]] = Field(default_factory=list, max_length=100)
     whitelist: list[dict[str, Any]] = Field(default_factory=list, max_length=200)
@@ -251,6 +276,11 @@ def create_app(
         store.set_rules(project_id, body.model_dump())
         return project_payload(store.get(project_id))
 
+    @app.put("/api/projects/{project_id}/categories")
+    def update_categories(project_id: str, body: CategoryUpdate) -> dict[str, Any]:
+        store.set_category_selection(project_id, body.categories)
+        return project_payload(store.get(project_id))
+
     @app.post("/api/projects/{project_id}/rules/export")
     def export_ruleset(project_id: str, body: RulesetExportRequest | None = None) -> dict[str, Any]:
         options = body or RulesetExportRequest()
@@ -370,6 +400,13 @@ def create_app(
                 raise NotFoundError("文件记录不存在")
             return preview_redaction(project, record)
 
+    @app.get("/api/projects/{project_id}/review-plan")
+    def get_review_plan(project_id: str) -> dict[str, Any]:
+        """Server-computed v2 category counts, coverage and pre-export checklist."""
+        from ..vault.review_plan import build_review_plan
+
+        return build_review_plan(store.get(project_id))
+
     @app.get("/api/projects/{project_id}/records/{record_id}/preview")
     def get_record_preview(project_id: str, record_id: str, page: int = 1) -> Response:
         """Render an original-layout review frame locally; never a redacted export."""
@@ -427,6 +464,7 @@ def create_app(
             return {"page": page, "sourceFormat": fmt, "supported": False, "boxes": [], "locatedHits": 0}
 
         review_hits: list[PreviewHit] = []
+        from ..domain.categories import category_for
         for hit in record.hits.values():
             entity = project.entities.get(hit.entity_key)
             mode = hit.mode or (entity.mode if entity else None) or project.mode_default or "alias"
@@ -438,7 +476,7 @@ def create_app(
                     end=hit.end,
                     label=hit.display_label,
                     alias=entity.alias if entity else "",
-                    accepted=hit.status == "accepted",
+                    accepted=hit.status == "accepted" and category_for(hit.label, hit.source) in project.category_selection,
                     mode=mode,
                     note=hit.note or "",
                     manual=bool(hit.manual),
@@ -477,6 +515,23 @@ def create_app(
     @app.patch("/api/projects/{project_id}/hits/{hit_id}")
     def update_hit(project_id: str, hit_id: str, body: HitStatusUpdate) -> dict[str, Any]:
         store.set_hit_status(project_id, hit_id, body.accepted)
+        return project_payload(store.get(project_id))
+
+    @app.patch("/api/projects/{project_id}/hits/{hit_id}/review")
+    def review_hit(project_id: str, hit_id: str, body: HitReviewUpdate) -> dict[str, Any]:
+        store.set_hit_review_status(project_id, hit_id, body.status)
+        return project_payload(store.get(project_id))
+
+    @app.post("/api/projects/{project_id}/hits/review-batch")
+    def review_hits(project_id: str, body: HitBatchReview) -> dict[str, Any]:
+        store.review_hits(project_id, body.hitIds, body.status)
+        return project_payload(store.get(project_id))
+
+    @app.post("/api/projects/{project_id}/hits/review-restore")
+    def restore_review_hits(project_id: str, body: HitReviewRestore) -> dict[str, Any]:
+        store.restore_hit_review_statuses(
+            project_id, [(item.hitId, item.status) for item in body.items]
+        )
         return project_payload(store.get(project_id))
 
     @app.post("/api/projects/{project_id}/records/{record_id}/hits/manual", status_code=201)

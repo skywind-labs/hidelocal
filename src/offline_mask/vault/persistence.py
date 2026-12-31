@@ -191,6 +191,7 @@ class VaultPersistence:
             "detection_revision": int(getattr(project, "detection_revision", CURRENT_DETECTION_REVISION)),
             "mode_default": getattr(project, "mode_default", "alias"),
             "embedded_media_policy": getattr(project, "embedded_media_policy", "strip"),
+            "category_selection": list(getattr(project, "category_selection", [])),
             "entities": [
                 {
                     **e.__dict__,
@@ -303,6 +304,9 @@ class VaultPersistence:
             project.ruleset_meta = meta.get("ruleset_meta")
             project.mode_default = meta.get("mode_default", "alias") if hasattr(project, "mode_default") else None  # type: ignore[attr-defined]
             project.embedded_media_policy = meta.get("embedded_media_policy", "strip")
+            if "category_selection" in meta:
+                from ..domain.categories import normalize_category_selection
+                project.category_selection = normalize_category_selection(meta.get("category_selection"))
             if project.embedded_media_policy not in {"strip", "redact"}:
                 project.embedded_media_policy = "strip"
             if getattr(project, "rules", None) is None:

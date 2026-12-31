@@ -2,6 +2,7 @@ import type {
   ApiErrorBody,
   ExportTaskSnapshot,
   ExportResult,
+  ExportReport,
   Hit,
   ImportResult,
   PreviewOverlay,
@@ -17,6 +18,8 @@ import type {
   RulesetExportOptions,
   RulesetImportPreview,
   RulesetPayload,
+  ReviewPlan,
+  ReviewStatus,
 } from "./types";
 
 export class ApiError extends Error {
@@ -93,6 +96,43 @@ export const createProject = (name: string | undefined, keywords: string[] = [])
 
 export const getProject = (projectId: string) =>
   request<Project>(`/api/projects/${encodeURIComponent(projectId)}`);
+
+/** v2 review plan: server-computed categories, counts, coverage and gate. */
+export const getReviewPlan = (projectId: string) =>
+  request<ReviewPlan>(`/api/projects/${encodeURIComponent(projectId)}/review-plan`);
+
+export const updateCategories = (projectId: string, categories: string[]) =>
+  request<Project>(`/api/projects/${encodeURIComponent(projectId)}/categories`, {
+    method: "PUT",
+    body: JSON.stringify({ categories }),
+  });
+
+export const reviewHit = (projectId: string, hitId: string, status: ReviewStatus) =>
+  request<Project>(`/api/projects/${encodeURIComponent(projectId)}/hits/${encodeURIComponent(hitId)}/review`, {
+    method: "PATCH",
+    body: JSON.stringify({ status }),
+  });
+
+export const submitReviewBatch = (projectId: string, hitIds: string[], status: "accepted" | "rejected") =>
+  request<Project>(`/api/projects/${encodeURIComponent(projectId)}/hits/review-batch`, {
+    method: "POST",
+    body: JSON.stringify({ hitIds, status }),
+  });
+
+/** Internal undo/redo transport: only used to replay decisions made in this view. */
+export const restoreHitReviews = (
+  projectId: string,
+  items: { hitId: string; status: ReviewStatus }[],
+) =>
+  request<Project>(`/api/projects/${encodeURIComponent(projectId)}/hits/review-restore`, {
+    method: "POST",
+    body: JSON.stringify({ items }),
+  });
+
+export const getExportReport = (projectId: string, exportId: string) =>
+  request<ExportReport>(
+    `/api/projects/${encodeURIComponent(projectId)}/exports/${encodeURIComponent(exportId)}/report`,
+  );
 
 export const updateKeywords = (projectId: string, keywords: string[]) =>
   request<Project>(`/api/projects/${encodeURIComponent(projectId)}/keywords`, {

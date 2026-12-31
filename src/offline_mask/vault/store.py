@@ -16,6 +16,13 @@ from pathlib import Path
 from ..detectors.keywords import clean_keywords
 from ..domain.aliases import default_alias, entity_key, validate_alias, validate_mode
 from ..domain.aliases import REDACTION_MODES
+from ..domain.categories import (
+    category_catalog,
+    category_for,
+    normalize_category_selection,
+    review_level,
+    status_for,
+)
 from ..domain.contracts import (
     CURRENT_DETECTION_REVISION,
     Candidate,
@@ -89,6 +96,19 @@ def clean_relative_path(raw: str | None, fallback_name: str) -> str:
 
 def _overlaps(a_start: int, a_end: int, b_start: int, b_end: int) -> bool:
     return a_start < b_end and b_start < a_end
+
+
+def _review_evidence(candidate: Candidate, level: str, display_label: str) -> str:
+    """Human-readable reason only; never expose regexes, detector names or model names."""
+    if candidate.evidence:
+        return candidate.evidence
+    if candidate.source == "builtin":
+        return "格式或校验规则确认；适用于高确定性标识"
+    if candidate.source in {"custom_rule", "custom_keyword"}:
+        return "命中您在项目中配置的规则或关键词"
+    if level == "medium":
+        return "依据上下文线索判断，需要您确认"
+    return f"作为可能的{display_label}提示，未自动参与脱敏"
 
 
 class VaultStore:
@@ -271,7 +291,7 @@ class VaultStore:
         unit_text: str,
         candidate: Candidate,
         *,
-        status: str = "accepted",
+        status: str | None = None,
         manual: bool = False,
         alias_override: str | None = None,
     ) -> Hit:
@@ -290,6 +310,8 @@ class VaultStore:
             alias_override=alias_override,
         )
         project.hit_counter += 1
+        level = "high" if manual else review_level(candidate)
+        resolved_status = status if status is not None else ("accepted" if manual else status_for(candidate))
         hit = Hit(
             id=f"hit_{project.hit_counter:06d}",
             record_id=record.id,
@@ -303,9 +325,11 @@ class VaultStore:
             rule_id=candidate.rule_id,
             confidence=candidate.confidence,
             entity_key=entity.key,
-            status=status,
+            status=resolved_status,
             manual=manual,
             order=project.hit_counter,
+            confidence_level=level,
+            evidence=("人工标注" if manual else _review_evidence(candidate, level, candidate.display_label)),
         )
         return hit
 
@@ -444,9 +468,16 @@ class VaultStore:
     def set_hit_status(self, project_id: str, hit_id: str, accepted: bool) -> None:
         if not isinstance(accepted, bool):
             raise AppError("accepted 需为布尔值", code="INVALID_STATUS", status_code=422)
+        self.set_hit_review_status(project_id, hit_id, "accepted" if accepted else "rejected")
+
+    def set_hit_review_status(self, project_id: str, hit_id: str, status: str) -> None:
+        """Explicit human review; pending_review is accepted only for undo."""
+        if status not in {"accepted", "rejected", "pending_review"}:
+            raise AppError("审阅结果只能是接受或排除", code="INVALID_STATUS", status_code=422)
         with self._lock:
             project = self.get(project_id)
             record, hit = self._find_hit(project, hit_id)
+            accepted = status == "accepted"
             if hit.manual:
                 if accepted:
                     return
@@ -454,14 +485,92 @@ class VaultStore:
                 record.manual_ids.discard(hit_id)
                 self._bump(project)
                 return
-            new_status = "accepted" if accepted else "rejected"
+            new_status = status
             if hit.status != new_status:
                 hit.status = new_status
                 self._bump(project)
                 self._audit(
                     "hit.reviewed", projectId=project_id, recordId=record.id, hitId=hit.id,
-                    accepted=accepted, revision=project.revision,
+                    accepted=accepted, status=new_status, revision=project.revision,
                 )
+
+    def review_hits(self, project_id: str, hit_ids: list[str], status: str) -> int:
+        """Bulk human decision. Category selection is deliberately not consulted."""
+        if status not in {"accepted", "rejected"}:
+            raise AppError("审阅结果只能是接受或排除", code="INVALID_STATUS", status_code=422)
+        if not isinstance(hit_ids, list) or any(not isinstance(hit_id, str) for hit_id in hit_ids):
+            raise AppError("命中项列表格式不正确", code="INVALID_STATUS", status_code=422)
+        unique = list(dict.fromkeys(hit_ids))
+        if len(unique) > 5000:
+            raise AppError("单次最多处理 5000 条命中", code="INVALID_STATUS", status_code=422)
+        with self._lock:
+            project = self.get(project_id)
+            pairs = [(self._find_hit(project, hit_id), hit_id) for hit_id in unique]
+            changed = 0
+            for (record, hit), hit_id in pairs:
+                if hit.manual:
+                    if status == "rejected":
+                        record.hits.pop(hit_id, None)
+                        record.manual_ids.discard(hit_id)
+                        changed += 1
+                elif hit.status != status:
+                    hit.status = status
+                    changed += 1
+            if changed:
+                self._bump(project)
+                self._audit(
+                    "hit.bulk_reviewed", projectId=project_id,
+                    accepted=status == "accepted", changed=changed, revision=project.revision,
+                )
+            return changed
+
+    def restore_hit_review_statuses(
+        self, project_id: str, updates: list[tuple[str, str]]
+    ) -> int:
+        """Restore previous statuses for undo/redo, including low-confidence suggestions.
+
+        This is deliberately not a human review decision endpoint: suggestion is
+        read-only in the normal review UI and can only be restored from local undo
+        history. Unknown IDs fail the whole request before any status is changed.
+        """
+        allowed = {"accepted", "rejected", "pending_review", "suggestion"}
+        if not updates or any(status not in allowed for _, status in updates):
+            raise AppError("历史状态无效", code="INVALID_STATUS", status_code=422)
+        with self._lock:
+            project = self.get(project_id)
+            pairs = [(self._find_hit(project, hit_id), hit_id, status) for hit_id, status in updates]
+            changed = 0
+            for (_, hit), _hit_id, status in pairs:
+                if hit.manual:
+                    continue
+                if hit.status != status:
+                    hit.status = status
+                    changed += 1
+            if changed:
+                self._bump(project)
+                self._audit(
+                    "hit.reviews_restored", projectId=project_id,
+                    changed=changed, revision=project.revision,
+                )
+            return changed
+
+    def set_category_selection(self, project_id: str, categories: list[str]) -> None:
+        if not isinstance(categories, list) or any(not isinstance(item, str) for item in categories):
+            raise AppError("类别选择需为文本列表", code="INVALID_CATEGORIES", status_code=422)
+        known = {item["id"] for item in category_catalog()}
+        if any(item not in known for item in categories):
+            raise AppError("包含未知的脱敏类别", code="INVALID_CATEGORIES", status_code=422)
+        normalized = normalize_category_selection(categories)
+        with self._lock:
+            project = self.get(project_id)
+            if list(project.category_selection) == normalized:
+                return
+            project.category_selection = normalized
+            self._bump(project)
+            self._audit(
+                "project.categories_updated", projectId=project_id,
+                enabled=len(normalized), total=len(known), revision=project.revision,
+            )
 
     def set_hit_note(self, project_id: str, hit_id: str, note: str) -> None:
         """保存本机审阅批注；批注不进入导出副本、映射表或审计明文。"""
@@ -627,7 +736,7 @@ class VaultStore:
                         continue
                     hit = self._new_hit(project, record, unit.text, candidate)
                     old = previous.get((hit.unit_id, hit.start, hit.end, hit.entity_key))
-                    if old and old[0] in ("accepted", "rejected"):
+                    if old and old[0] in ("accepted", "rejected", "pending_review", "suggestion"):
                         hit.status = old[0]
                         hit.mode = old[1]
                     rebuilt[hit.id] = hit

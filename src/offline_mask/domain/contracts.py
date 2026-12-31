@@ -5,11 +5,13 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from .categories import DEFAULT_CATEGORIES
+
 
 SUPPORTED_FORMATS = ("pdf", "docx", "xlsx", "txt", "md", "csv", "png", "jpg", "jpeg", "bmp", "tif", "tiff", "webp", "gif", "doc", "rtf", "xls", "ppt", "pptx")
 REDACTION_MODES = ("alias", "partial", "full", "blank")
 # 检测器内容修订号：旧版 Vault 没有金额规则，载入时据此补扫一次；不依赖用户重新导入原件。
-CURRENT_DETECTION_REVISION = 2
+CURRENT_DETECTION_REVISION = 4
 
 
 def utc_now_iso() -> str:
@@ -52,6 +54,10 @@ class Candidate:
     priority: int = 0
     # 规则冲突消解使用：显式作用域/表头规则的上下文具体度（0 或 1），不进入持久化协议。
     specificity: int = 0
+    # v2 contextual recognizers declare high / medium / low explicitly. Existing
+    # deterministic rules leave this empty and keep their legacy semantics.
+    confidence_level: str = ""
+    evidence: str = ""
 
 
 @dataclass
@@ -88,6 +94,9 @@ class Hit:
     order: int = 0
     mode: str | None = None
     note: str = ""
+    # V2 review policy. Defaults preserve old Vault records on load.
+    confidence_level: str = "high"
+    evidence: str = ""
 
 
 @dataclass
@@ -154,9 +163,10 @@ class Project:
     index_key: bytes = b""
     mode_default: str = "alias"
     rules: dict[str, Any] = field(default_factory=lambda: {
-        "extended": False, "stat_ner": False, "disabled_builtin": [], "custom": [], "whitelist": [],
+        "extended": False, "stat_ner": False, "zh_context": True, "disabled_builtin": [], "custom": [], "whitelist": [],
     })
     embedded_media_policy: str = "strip"
+    category_selection: list[str] = field(default_factory=lambda: list(DEFAULT_CATEGORIES))
     # 规则配置的轻量版本历史（仅保存用户自建规则与白名单，不复制原件或命中原值）。
     rule_version: int = 0
     rule_history: list[dict[str, Any]] = field(default_factory=list)

@@ -37,10 +37,24 @@ export type IconName =
   | "edit"
   | "clipboard"
   | "arrowUpRight"
-  | "shieldOff";
+  | "shieldOff"
+  | "undo"
+  | "redo";
 
 const paths: Record<IconName, ReactNode> = {
   plus: <path d="M12 5v14M5 12h14" />,
+  undo: (
+    <>
+      <path d="m9 7-5 5 5 5" />
+      <path d="M4 12h9a6 6 0 0 1 6 6" />
+    </>
+  ),
+  redo: (
+    <>
+      <path d="m15 7 5 5-5 5" />
+      <path d="M20 12h-9a6 6 0 0 0-6 6" />
+    </>
+  ),
   upload: (
     <>
       <path d="M12 16V4" />

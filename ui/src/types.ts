@@ -276,6 +276,7 @@ export interface ExportRisk {
 
 export interface ExportReport {
   schema: string;
+  report_version?: number;
   projectId: string;
   exportId: string;
   createdAt: string;
@@ -287,6 +288,7 @@ export interface ExportReport {
   files: ExportReportFile[];
   byLabel: { label: string; count: number }[];
   risks: ExportRisk[];
+  verification?: ExportVerification;
 }
 
 export interface ExportSummary {
@@ -363,7 +365,14 @@ export interface Hit {
   entityId: string | null;
   alias: string;
   accepted: boolean;
-  status: "accepted" | "rejected";
+  status: ReviewStatus;
+  confidenceLevel?: "high" | "medium" | "low";
+  evidence?: string;
+  context?: string;
+  category?: string;
+  categoryLabel?: string;
+  detailStatus?: ReviewStatus | "disabled";
+  enabled?: boolean;
   manual: boolean;
   mode?: RedactionMode | null;
   note?: string;
@@ -471,4 +480,77 @@ export interface ImportState {
   errors: ImportError[];
 }
 
-export type MainTab = "review" | "handoff" | "rules";
+export type MainTab = "scan" | "categories" | "preview" | "review" | "handoff" | "rules";
+
+// ---------------- v2: server-owned review plan and verification ----------------
+export type ReviewStatus = "accepted" | "rejected" | "pending_review" | "suggestion";
+export type CategoryCounts = {
+  total: number; accepted: number; effective: number; disabled: number;
+  pending: number; pendingIncluded: number; suggestion: number; rejected: number;
+};
+export interface ReviewCategory extends RuleCatalogItem {
+  riskHint?: "high" | "medium" | "low" | string;
+  selected: boolean;
+  counts: CategoryCounts;
+}
+export interface RecordCoverage {
+  status: "complete" | "partial";
+  issues: string[];
+  formatNotes: string[];
+  units: number;
+  unitsWithText: number;
+  adapter: string;
+  structured: Record<string, unknown>;
+}
+export interface ReviewPlanRecord {
+  recordId: string;
+  name: string;
+  relativePath: string;
+  format: SupportedFormat;
+  size: number;
+  revision: number;
+  hits: number;
+  accepted: number;
+  pending: number;
+  pendingIncluded: number;
+  suggestions: number;
+  retained: number;
+  manual: number;
+  coverage: RecordCoverage;
+  reviewState: "complete" | "partial" | "pending";
+  categories: Record<string, Partial<CategoryCounts>>;
+  warnings: string[];
+}
+export interface ReviewBlocker {
+  code: string;
+  severity: "blocking" | "warning";
+  recordId?: string;
+  title: string;
+  detail: string;
+  count: number;
+}
+export interface ReviewPlan {
+  schema: string;
+  projectId: string;
+  projectName: string;
+  revision: number;
+  generatedFrom: "server";
+  categories: ReviewCategory[];
+  categorySelection: string[];
+  records: ReviewPlanRecord[];
+  summary: {
+    files: number; hits: number; accepted: number; pending: number; suggestions: number;
+    disabled: number; rejected: number; selectedCategories: number; totalCategories: number;
+    recordCoverage: Record<string, number>; canExport: boolean;
+    status: "empty" | "blocked" | "ready" | "nothing"; blockers: ReviewBlocker[]; warnings: ReviewBlocker[];
+  };
+}
+export interface ExportVerificationRecord {
+  recordId: string;
+  status: "passed" | "failed";
+  semantic?: { status: string; parser: string; units: number; checkedOriginals: number; survivingOriginals: number };
+}
+export interface ExportVerification {
+  status: "passed" | "blocked" | "failed";
+  records: ExportVerificationRecord[];
+}

@@ -95,11 +95,38 @@ def detect_text(
     # 可选扩展弱识别：只认显式“标签：值”，不启用模型、不访问外网。
     if rules and rules.get("extended"):
         candidates.extend(detect_labeled_entities(text, unit_id))
+    statistical: list[Candidate] = []
     if rules and rules.get("stat_ner"):
         # 可选、随包分发的离线线性统计模型；首次启用时才加载，默认关闭不影响确定性 P0。
         from ..detectors.stat_ner import detect_statistical_entities
 
-        candidates.extend(detect_statistical_entities(text, unit_id))
+        statistical = detect_statistical_entities(text, unit_id)
+    # V2 中文上下文识别默认随项目启用。这里要求显式规则结构：旧调用方不传
+    # rules 时仍保持 P0 的纯正则行为；项目载入/新建统一走 normalize_rules。
+    if rules and rules.get("zh_context"):
+        from ..detectors.zh_entities import detect_zh_entities
+
+        statistical_spans = {
+            (c.start, c.end, c.label)
+            for c in statistical
+            if c.label in {"person_name", "organization"}
+        }
+        contextual = detect_zh_entities(text, unit_id)
+        # 用户显式启用统计 NER 时保留其原有类别（兼容既有策略/审阅与测试）；
+        # 对完全相同的实体区间不再叠加启发式别名。默认仅启用中文上下文时
+        # 仍使用独立的 person_mention/organization_mention 类别。
+        candidates.extend(
+            c for c in contextual
+            if not (
+                c.label == "person_mention"
+                and (c.start, c.end, "person_name") in statistical_spans
+            )
+            and not (
+                c.label in {"organization_mention", "organization"}
+                and (c.start, c.end, "organization") in statistical_spans
+            )
+        )
+    candidates.extend(statistical)
     if keywords:
         candidates.extend(detect_keywords(text, unit_id, keywords))
     if rules and rules.get("custom"):

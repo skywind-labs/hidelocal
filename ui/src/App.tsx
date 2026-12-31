@@ -26,6 +26,7 @@ import {
 import { BrandMark } from "./components/BrandMark";
 import { HandoffWorkspace } from "./components/HandoffWorkspace";
 import { Icon, type IconName } from "./components/Icons";
+import { ReviewFlowV2 } from "./components/ReviewFlowV2";
 import { ReviewWorkspace } from "./components/ReviewWorkspace";
 import { RulesWorkspace } from "./components/RulesWorkspace";
 import { Sidebar } from "./components/Sidebar";
@@ -295,13 +296,14 @@ function App() {
   const [detail, setDetail] = useState<RecordDetail | null>(null);
   const [selectedRecordId, setSelectedRecordId] = useState<string | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
-  const [tab, setTab] = useState<MainTab>("review");
+  const [tab, setTab] = useState<MainTab>("scan");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [importState, setImportState] = useState<ImportState>(EMPTY_IMPORT);
   const [pendingHitIds, setPendingHitIds] = useState<Set<string>>(new Set());
   const [exporting, setExporting] = useState(false);
   const [exportTask, setExportTask] = useState<ExportTaskSnapshot | null>(null);
   const [exportTasks, setExportTasks] = useState<ExportTaskSnapshot[]>([]);
+  const [latestExportResult, setLatestExportResult] = useState<ExportResult | null>(null);
   const [creatingProject, setCreatingProject] = useState(false);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
 
@@ -411,7 +413,7 @@ function App() {
           if (cancelled) return;
           // 未指定优先文件时回到项目首份材料；null 表示明确不选中任何文件。
           const rid = activateProject(first);
-          setTab("review");
+          setTab("scan");
           if (rid) void fetchDetail(first.id, rid);
         }
       } catch (error) {
@@ -449,7 +451,7 @@ function App() {
       const opened = await getProject(id);
       if (seq !== projectOpenSeqRef.current) return;
       const rid = activateProject(opened);
-      setTab("review");
+      setTab("scan");
       setSidebarOpen(false);
       if (rid) await fetchDetail(opened.id, rid);
     } catch (error) {
@@ -466,7 +468,7 @@ function App() {
       const created = await createProject(name);
       selectedRecordRef.current = null;
       activateProject(created, null);
-      setTab("review");
+      setTab("scan");
       setSidebarOpen(false);
       notify(`项目「${created.name}」已创建，可以开始导入文件。`, "success");
       return true;
@@ -746,6 +748,7 @@ function App() {
       }
       if (task.status === "succeeded" && task.result) {
         const result = task.result;
+        setLatestExportResult(result);
         setProjects((previous) => upsertSummary(previous, result.project));
         if (projectId === activeIdRef.current) {
           if (result.project.revision >= projectRevisionRef.current) {
@@ -791,6 +794,7 @@ function App() {
     }
     exportingRef.current = true;
     setExporting(true);
+    setLatestExportResult(null);
     try {
       const task = await startExportTask(pid);
       if (navigate) setTab("handoff");
@@ -811,6 +815,7 @@ function App() {
     }
     exportingRef.current = true;
     setExporting(true);
+    setLatestExportResult(null);
     try {
       const task = await retryExportTask(taskId);
       const pid = task.projectId ?? activeIdRef.current;
@@ -844,7 +849,11 @@ function App() {
       notify("请先等待导入完成或取消导入。", "info");
       return;
     }
-    void handleExport(true);
+    if (tab !== "preview") {
+      setTab("preview");
+      return;
+    }
+    void handleExport(false);
   };
 
   const startImport = async (picked: File[]) => {
@@ -1016,19 +1025,13 @@ function App() {
   const headerBusy = importState.active;
   const tabItems: { id: MainTab; label: string; icon: IconName; badge?: number; badgeClass?: string }[] = [
     {
-      id: "review",
-      label: "审阅工作台",
+      id: "scan",
+      label: "识别与确认",
       icon: "scan",
-      badge: project && project.stats.accepted > 0 ? project.stats.accepted : undefined,
+      badge: project && project.stats.hits > 0 ? project.stats.hits : undefined,
     },
-    { id: "handoff", label: "导出与还原", icon: "shield" },
-    {
-      id: "rules",
-      label: "识别规则",
-      icon: "book",
-      badge: project && project.keywords.length > 0 ? project.keywords.length : undefined,
-      badgeClass: "is-teal",
-    },
+    { id: "categories", label: "类别选择", icon: "layers" },
+    { id: "preview", label: "结果预览与导出", icon: "shield" },
   ];
 
   return (
@@ -1135,15 +1138,43 @@ function App() {
                 </button>
               ))}
             </div>
-            <span className="tabs-local-note">
-              <Icon name="lock" size={13} /> 数据仅保存在此设备
-            </span>
+            <div className="tabs-right-notes">
+              <details className="v2-advanced-menu">
+                <summary>高级工具 <Icon name="chevronDown" size={12} /></summary>
+                <div className="v2-advanced-popover">
+                  <button type="button" className={tab === "review" ? "is-active" : ""} onClick={() => setTab("review")}><Icon name="edit" size={14} /><span><strong>高级审阅</strong><small>按文件逐条精修、模式与备注</small></span></button>
+                  <button type="button" className={tab === "handoff" ? "is-active" : ""} onClick={() => setTab("handoff")}><Icon name="download" size={14} /><span><strong>导出与还原</strong><small>查看历史导出、还原映射与任务</small></span></button>
+                  <button type="button" className={tab === "rules" ? "is-active" : ""} onClick={() => setTab("rules")}><Icon name="book" size={14} /><span><strong>识别规则</strong><small>项目关键词、自定义规则与版本</small></span></button>
+                </div>
+              </details>
+              <span className="tabs-local-note">
+                <Icon name="lock" size={13} /> 数据仅保存在此设备
+              </span>
+            </div>
           </nav>
         )}
 
         <main className="workspace-main">
           {!project ? (
             <WelcomeScreen onCreate={handleCreate} />
+          ) : tab === "scan" || tab === "categories" || tab === "preview" ? (
+            <ReviewFlowV2
+              key={project.id}
+              project={project}
+              step={tab}
+              selectedRecordId={selectedRecordId}
+              importer={importState}
+              exporting={exporting}
+              recentExportResult={latestExportResult}
+              onImportFiles={startImport}
+              onCancelImport={cancelImport}
+              onRefresh={replaceProject}
+              onExport={() => handleExport(false)}
+              onStepChange={setTab}
+              onSelectRecord={selectRecord}
+              onOpenHandoff={() => setTab("handoff")}
+              notify={notify}
+            />
           ) : tab === "review" ? (
             <ReviewWorkspace
               project={project}
@@ -1191,7 +1222,7 @@ function App() {
                 }
               }}
               onRetryExport={handleRetryExport}
-              onGoReview={() => setTab("review")}
+              onGoReview={() => setTab("scan")}
             />
           ) : (
             <RulesWorkspace project={project} onSave={handleSaveKeywords} onSaveRules={handleSaveRules} onRulesetChanged={handleRulesetChanged} />
